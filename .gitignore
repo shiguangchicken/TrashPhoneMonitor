@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.gradle/
+.cache/
+.idea/
+local.properties
+*.jks
+*.keystore
+build/
+
+.pio/
