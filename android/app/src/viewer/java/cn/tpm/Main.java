@@ -12,6 +12,9 @@ import java.util.*;
 import javax.net.ssl.*;
 
 public class Main extends Screen {
+    private static final int SCAN_PERMISSION = 10;
+    private PairingScanner scanner;
+    private Button scan;
     EditText host,code;
     TextView state;
     SurfaceView video;
@@ -34,10 +37,12 @@ public class Main extends Screen {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         label("云台遥控",26);
+        scan=button("扫码配对",v->scan());
         host=new EditText(this);host.setHint("相机端 IP 或 VPN 地址");host.setSingleLine();
         host.setText(getPreferences(0).getString("host",""));root.addView(host);
-        code=new EditText(this);code.setHint("粘贴配对密钥");code.setSingleLine();
-        code.setInputType(129);root.addView(code);
+        code=new EditText(this);code.setHint("扫码自动填入，或粘贴配对密钥");code.setSingleLine();
+        code.setInputType(129);code.setSaveEnabled(false);
+        code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);root.addView(code);
         button("连接 / 断开",v->connect());
         state=label("未连接",15);
         video=new SurfaceView(this);
@@ -67,9 +72,29 @@ public class Main extends Screen {
         button("暂停相机端录像",v->{if(active!=null)record='0';});
         button("画面旋转 180°",v->video.setRotation((video.getRotation()+180)%360));
     }
-    protected void onPause(){motion='S';super.onPause();}
+    private void scan(){
+        if(active!=null)return;
+        if(checkSelfPermission(android.Manifest.permission.CAMERA)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{android.Manifest.permission.CAMERA},SCAN_PERMISSION);
+            return;
+        }
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(code.getWindowToken(),0);
+        scanner=new PairingScanner(this);
+    }
+    @Override public void onRequestPermissionsResult(int request,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(request,permissions,results);
+        if(request!=SCAN_PERMISSION)return;
+        if(results.length>0 && results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED)scan();
+        else state.setText("扫码需要相机权限，也可手动输入地址和密钥");
+    }
+    protected void onPause(){
+        motion='S';
+        if(scanner!=null){scanner.dismiss();scanner=null;}
+        super.onPause();
+    }
     protected void onStop(){disconnect();super.onStop();}
     void disconnect(){
+        scan.setEnabled(true);
         Session s=active;active=null;motion='S';record=0;
         if(s!=null){new Thread(s::close).start();state.setText("已断开");}
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -77,12 +102,13 @@ public class Main extends Screen {
     void connect(){
         if(active!=null){disconnect();return;}
         String address=host.getText().toString().trim(),key=code.getText().toString().trim();
-        if(address.isEmpty()||!key.matches("[A-Za-z0-9_-]{22}[.][A-Za-z0-9_-]{22}")){
+        if(address.isEmpty()||!Pairing.validKey(key)){
             state.setText("请填写地址和完整配对密钥");return;
         }
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(code.getWindowToken(),0);
         getPreferences(0).edit().putString("host",address).apply();
         state.setText("正在验证相机…");getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        scan.setEnabled(false);
         active=new Session(address,key);new Thread(active).start();
     }
     final class Session implements Runnable {
@@ -128,7 +154,7 @@ public class Main extends Screen {
                 SSLSocket ssl=secure();
                 DataOutputStream out=new DataOutputStream(ssl.getOutputStream());out.write(secret);out.flush();
                 DataInputStream in=new DataInputStream(new BufferedInputStream(ssl.getInputStream()));
-                if(in.read()!=1)throw new IOException("认证失败");
+                if(in.read()!=1){message="配对验证失败，请重新扫码或检查密钥";return;}
                 new Thread(()->transmit(out)).start();
                 int rotation=90;
                 MediaCodec.BufferInfo info=new MediaCodec.BufferInfo();
@@ -152,8 +178,15 @@ public class Main extends Screen {
                         decoder.configure(fmt,video.getHolder().getSurface(),null,0);decoder.start();
                     }
                     if(decoder==null)throw new IOException("缺少编码信息");
-                    int i=decoder.dequeueInputBuffer(100000);
-                    if(i<0)throw new IOException("解码超时");
+                    // On a busy device pending output can hold all of the codec buffers.
+                    long deadline=SystemClock.elapsedRealtime()+500;
+                    int i;
+                    while((i=decoder.dequeueInputBuffer(10000))<0){
+                        if(active!=this)return;
+                        int j=decoder.dequeueOutputBuffer(info,1000);
+                        if(j>=0)decoder.releaseOutputBuffer(j,true);
+                        if(SystemClock.elapsedRealtime()>=deadline){message="视频解码超时，请重新连接";return;}
+                    }
                     decoder.getInputBuffer(i).put(bytes);
                     decoder.queueInputBuffer(i,0,bytes.length,System.nanoTime()/1000,type==Wire.CONFIG?MediaCodec.BUFFER_FLAG_CODEC_CONFIG:0);
                     while(true){
@@ -162,6 +195,9 @@ public class Main extends Screen {
                         if(j>=0)decoder.releaseOutputBuffer(j,true);
                     }
                 }
+            }catch(SSLHandshakeException e){message="无法验证相机身份，请确认设备并重新扫码";}
+            catch(ConnectException | NoRouteToHostException | UnknownHostException e){
+                message="无法连接相机，请检查监控是否启动和当前网络地址";
             }catch(Exception e){message="连接失败或中断 · "+e.getClass().getSimpleName();}
             finally{
                 close();if(decoder!=null)decoder.release();

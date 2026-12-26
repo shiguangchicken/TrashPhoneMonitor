@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' version '8.9.1' }
+android {
+    namespace 'cn.tpm'
+    compileSdk 35
+    defaultConfig {
+        minSdk 29
+        targetSdk 35
+        versionCode 4
+        versionName "0.3.1-A2"
+    }
+    flavorDimensions 'role'
+    productFlavors {
+        camera { dimension 'role'; applicationId 'cn.tpm.a2.camera' }
+        viewer { dimension 'role'; applicationId 'cn.tpm.a2.viewer' }
+    }
+}
+
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+    viewerImplementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    testImplementation 'junit:junit:4.13.2'
+}

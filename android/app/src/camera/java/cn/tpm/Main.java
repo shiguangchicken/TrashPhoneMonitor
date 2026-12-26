@@ -13,6 +13,7 @@ public class Main extends Screen {
     TextView state,identity,addresses;
     String mac;
     boolean show;
+    final PairingDialog pairing = new PairingDialog(this);
     final Runnable refresh=new Runnable(){public void run(){
         state.setText(Monitor.status+"\n"+(mac==null?"仅视频模式":"已选择云台  "+mac));
         ui.postDelayed(this,1000);
@@ -27,7 +28,11 @@ public class Main extends Screen {
         button("选择已配对的蓝牙云台",v->select());
         label("局域网或 VPN 地址",18);
         addresses=label("",16);addresses.setTextIsSelectable(true);
-        button("显示 / 隐藏配对密钥",v->{
+        button("显示配对二维码",v->{
+            identity.setText("");show=false;
+            pairing.show(refreshAddresses());
+        });
+        button("手动配对 · 显示 / 隐藏密钥",v->{
             show=!show;
             try{identity.setText(show?Identity.code(this):"");}catch(Exception e){identity.setText(e.toString());}
         });
@@ -53,24 +58,28 @@ public class Main extends Screen {
             video.setMediaController(new MediaController(this));video.setVideoPath(clips[i].getPath());video.start();
         }).show();
     }
-    void refreshAddresses(){
-        StringBuilder addr=new StringBuilder();
+    LinkedHashMap<String,String> refreshAddresses(){
+        LinkedHashMap<String,String> found=new LinkedHashMap<>();
         try {
             for(NetworkInterface n:Collections.list(NetworkInterface.getNetworkInterfaces()))
                 for(InetAddress a:Collections.list(n.getInetAddresses()))
-                    if(!a.isLoopbackAddress()&&a instanceof Inet4Address)addr.append(n.getName()+"  "+a.getHostAddress()+"\n");
+                    if(!a.isLoopbackAddress()&&a instanceof Inet4Address)found.put(a.getHostAddress(), n.getName());
         }catch(Exception ignored){}
-        if(addr.length()==0){
+        if(found.isEmpty()){
             android.net.ConnectivityManager cm=getSystemService(android.net.ConnectivityManager.class);
             for(android.net.Network n:cm.getAllNetworks()){
                 android.net.LinkProperties lp=cm.getLinkProperties(n);
                 if(lp==null)continue;
                 for(android.net.LinkAddress la:lp.getLinkAddresses())
                     if(la.getAddress() instanceof Inet4Address)
-                        addr.append(lp.getInterfaceName()+"  "+la.getAddress().getHostAddress()+"\n");
+                        found.put(la.getAddress().getHostAddress(), lp.getInterfaceName());
             }
         }
+        StringBuilder addr=new StringBuilder();
+        found.forEach((ip,name)->addr.append(name).append("  ").append(ip).append("\n"));
+        found.keySet().removeIf(ip -> !Pairing.validHost(ip));
         addresses.setText(addr.length()==0?"请连接 Wi-Fi，或在 VPN 中查看本机地址":addr.toString().trim());
+        return found;
     }
     void start(){
         if(checkSelfPermission(CAMERA)!=PERMISSION_GRANTED || (Build.VERSION.SDK_INT>=33&&checkSelfPermission(POST_NOTIFICATIONS)!=PERMISSION_GRANTED)){
@@ -93,5 +102,5 @@ public class Main extends Screen {
         if(r.length!=0){if(n==1)start();else select();}
     }
     protected void onResume(){super.onResume();refreshAddresses();ui.post(refresh);}
-    protected void onPause(){ui.removeCallbacks(refresh);identity.setText("");show=false;super.onPause();}
+    protected void onPause(){pairing.dismiss();ui.removeCallbacks(refresh);identity.setText("");show=false;super.onPause();}
 }
