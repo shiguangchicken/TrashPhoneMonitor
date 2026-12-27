@@ -1,0 +1,10 @@
+part_a,part_b,distance_mm,offset_z_a_mm,overlap_after_offset_mm3
+waist,reveal,0.0,-0.1,188.49556
+motor_H,yoke1,0.0,0.1,78.05664
+bearing_V,journal_V,0.2,0,0.0
+bearing_V,yoke1,3.1,0,0.0
+motor_V,yoke-1,0.5,0,0.0
+loom_cover,bridge,3.4881,0,0.0
+loom_cover,source_5V,0.0,0,0.0
+l_foot,loom_cover,0.0,0,0.0
+l_slider,bridge,0.0,0,0.0

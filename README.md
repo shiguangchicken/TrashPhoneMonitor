@@ -1,4 +1,27 @@
-# 旧手机双轴监控云台 · A1
+# 旧手机双轴监控云台 · TrashPhoneMonitor
+
+## 从云端继续开发
+
+以 GitHub `shiguangchicken/TrashPhoneMonitor` 的 `main` 分支为起点。手机端使用 [A2 Android 工程](A2/android/README.md)，最新自制云台设计见 [A5 ONE](A5/README.md)。根目录的 `android/`、`firmware/` 和下方原始说明对应 A1。各版配对方式、固件和接线有差异，按版本查阅。
+
+- **手机端**　小米 10 或三星 S20 FE 作为相机，另一台 Android 手机预览和遥控。两端调试 APK 在 [A2/release/images](A2/release/images/)。构建需要 JDK 21、Android SDK 35 和 Gradle 依赖，详见 A2 手机端说明。签名密钥、SDK 本机路径、缓存与虚拟环境不随仓库迁移。
+- **硬件**　A5 的单口 USB-C 供电、双轴连续旋转与 ESP32 控制仍在样机验证阶段。[20 项首件实测](A5/docs/首件检验.csv)尚未完成。先看[验证报告](A5/docs/验证报告.md)和[蓝牙控制协议](A5/docs/烧录和联调.md)。云端软件测试不能代替带载、断电和制动实测。
+- **历史资料**　[A1 审核](audit/README.md)、[A2](A2/README.md)、[A2 国内版](A2-CN/README.md)、[分项询价包](CN1-RFQ/)、[A3](A3/README.md)、[A4](A4/README.md) 及根目录各版 ZIP 均供追溯。A5 的重建依赖和命令在对应 README 末尾，重新打包会覆盖生成文件。
+
+在仓库根目录运行下列命令可离线校验各版清单并运行 A5 固件逻辑测试，需要 Bash、GNU coreutils 和 g++。
+
+```bash
+for dir in A2 A2-CN A3 A4 A5; do
+  (cd "$dir" && sha256sum --quiet -c SHA256SUMS) || exit 1
+done
+bash A5/qa/firmware-test.sh
+```
+
+### 下一步候选方案（A6，尚未定型）
+
+评估直接改装成品两轴云台，减少加工和装配。可比较 [YT-1200](https://m.media-amazon.com/images/I/91YdhaUtGEL.pdf) 的遥控器按键改装、[微雪 24984](https://www.waveshare.com/wiki/2-Axis_Pan-Tilt_Camera_Module) 的 ESP32 串口控制和 [IQR-PTU2](https://www.iqr-robot.com/zh/products/self-developed/ptu2) 的 RS485 控制。优先核实竖装手机与夹具的负载和重心、插线转角、长期供电、掉线停车以及 A2 蓝牙协议兼容性。是否放宽双轴无限旋转和单口供电要求仍待决定。
+
+## A1 原始说明
 
 三星 Galaxy S20 FE 和小米 10 共用一套竖装支架，室内桌放。目标为水平、俯仰均能连续整圈旋转、固定 USB-C PD 供电。手机间用加密视频连接，相机手机向 ESP32 转发运动指令。
 

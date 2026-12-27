@@ -1,0 +1,31 @@
+total 8652
+   4 -rw-rw---- 1 shell   ext_data_rw 8589934592 2026-12-26 19:28 clip-1000000000000.part
+5684 -rw-rw---- 1 u0_a209 ext_data_rw    5806946 2026-12-26 19:25 clip-1798283999860.mp4
+ 292 -rw-rw---- 1 u0_a209 ext_data_rw     290278 2026-12-26 19:25 clip-1798284300417.mp4
+2252 -rw-rw---- 1 u0_a209 ext_data_rw    2295046 2026-12-26 19:27 clip-1798284320541.mp4
+ 416 -rw-rw---- 1 u0_a209 ext_data_rw     416729 2026-12-26 19:27 clip-1798284463732.mp4
+   4 -rw-rw---- 1 shell   ext_data_rw          0 2026-12-26 19:28 keep.txt
+total 8856
+5684 -rw-rw---- 1 u0_a209 ext_data_rw 5806946 2026-12-26 19:25 clip-1798283999860.mp4
+ 292 -rw-rw---- 1 u0_a209 ext_data_rw  290278 2026-12-26 19:25 clip-1798284300417.mp4
+2252 -rw-rw---- 1 u0_a209 ext_data_rw 2295046 2026-12-26 19:27 clip-1798284320541.mp4
+ 416 -rw-rw---- 1 u0_a209 ext_data_rw  416729 2026-12-26 19:27 clip-1798284463732.mp4
+ 208 -rw-rw---- 1 u0_a209 ext_data_rw  201806 2026-12-26 19:28 clip-1798284500402.part
+   4 -rw-rw---- 1 shell   ext_data_rw       0 2026-12-26 19:28 keep.txt
+Starting: Intent { cmp=cn.tpm.camera/cn.tpm.Main }
+total 9052
+5684 -rw-rw---- 1 u0_a209 ext_data_rw 5806946 2026-12-26 19:25 clip-1798283999860.mp4
+ 292 -rw-rw---- 1 u0_a209 ext_data_rw  290278 2026-12-26 19:25 clip-1798284300417.mp4
+2252 -rw-rw---- 1 u0_a209 ext_data_rw 2295046 2026-12-26 19:27 clip-1798284320541.mp4
+ 416 -rw-rw---- 1 u0_a209 ext_data_rw  416729 2026-12-26 19:27 clip-1798284463732.mp4
+ 208 -rw-rw---- 1 u0_a209 ext_data_rw  201806 2026-12-26 19:28 clip-1798284500402.part
+ 196 -rw-rw---- 1 u0_a209 ext_data_rw  188844 2026-12-26 19:28 clip-1798284509588.part
+   4 -rw-rw---- 1 shell   ext_data_rw       0 2026-12-26 19:28 keep.txt
+total 9052
+5684 -rw-rw---- 1 u0_a209 ext_data_rw 5806946 2026-12-26 19:25 clip-1798283999860.mp4
+ 292 -rw-rw---- 1 u0_a209 ext_data_rw  290278 2026-12-26 19:25 clip-1798284300417.mp4
+2252 -rw-rw---- 1 u0_a209 ext_data_rw 2295046 2026-12-26 19:27 clip-1798284320541.mp4
+ 416 -rw-rw---- 1 u0_a209 ext_data_rw  416729 2026-12-26 19:27 clip-1798284463732.mp4
+ 208 -rw-rw---- 1 u0_a209 ext_data_rw  201806 2026-12-26 19:28 clip-1798284500402.part
+ 196 -rw-rw---- 1 u0_a209 ext_data_rw  188844 2026-12-26 19:28 clip-1798284509588.mp4
+   4 -rw-rw---- 1 shell   ext_data_rw       0 2026-12-26 19:28 keep.txt

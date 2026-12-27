@@ -1,0 +1,10 @@
+PASS pairing: stuck button, fresh edge, deadline, ARM, wrap
+PASS A5 10 interlock cases: PERMIT, bus, boost, startup, brownout, high ARM, debounce, wrap
+PASS 400 integrated interlock + motion faults including attempted restart with ARM held
+PASS SPDT travel, open circuit, simultaneous inputs
+PASS boot inhibit, late frame, invalid frame, held button, brake order, axis interlock, disconnect, power and ARM
+PASS L pulses=960345 turns=100.0359 ideal 1ms scheduler
+PASS R pulses=960345 turns=100.0359 ideal 1ms scheduler
+PASS U pulses=960246 turns=100.0256 ideal 1ms scheduler
+PASS D pulses=960246 turns=100.0256 ideal 1ms scheduler
+PASS 1000 alternating tilt starts and stops

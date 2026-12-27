@@ -1,0 +1,1 @@
+EF copper readback: 35 pads, 19 plated holes, 14 connected groups including NC. No net merges, unconnected islands or open nets relative to pads.csv.

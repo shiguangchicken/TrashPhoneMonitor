@@ -1,0 +1,7 @@
+BOM refs checked, 70 symbols / 63 nets / 249 pin entries. 3 SVG sheets agree with CSV.
+118 BOM search links checked offline
+DC subset 96/96, minima 18.29062 17.75009
+16 STEP valid, both 82 solids. 5 DXF mm closed. 9 STL every edge shared twice.
+Plate FEA lateral average displacement change <2% between two finest meshes
+20 physical checks not performed
+Tray FEA and mechanical screen tables present.

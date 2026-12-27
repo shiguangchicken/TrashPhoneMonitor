@@ -1,0 +1,4 @@
+case,ms_after_last_camera_cmd,ideal_steps_max,angle_at_16000_deg
+BT loss after last relay direction,619,310,6.975
+viewer loss only,399,200,4.5
+BT loss only,300,150,3.375

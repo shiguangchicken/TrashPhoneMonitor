@@ -1,0 +1,4 @@
+axis_mm,contact_ratio,backlash_est_mm,samples,max_area_mm2
+60.06,1.6455,0.0437,361,0
+60.1,1.6062,0.0728,361,0
+60.14,1.5672,0.1019,361,0

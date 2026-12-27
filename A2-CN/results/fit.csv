@@ -1,0 +1,5 @@
+part_a,part_b,nominal_mm,adverse_closure_mm,remaining_mm
+P04,P10,3.0,1.5,1.5
+P05,P07,2.0,0.5,1.5
+P11,P16,2.441,0.5,1.941
+P12,P17,4.0,0.5,3.5

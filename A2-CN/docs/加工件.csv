@@ -1,0 +1,24 @@
+图号,数量,材料,STEP参考,图纸,特殊要求
+P01_base,1,Q235B coated,P01_base.step,P01_base.dxf,按首件工艺卡
+P02_tower,1,6061-T6,P02_tower.step,P02_tower.dxf,按首件工艺卡
+P03_Hsocket,1,6061-T6,P03_Hsocket.step,P03_Hsocket.dxf,待滑环图纸确认
+P04_guard,1,PETG FDM,P04_guard.step,P04_guard.dxf,按首件工艺卡
+P05_sun100,1,POM-C,P05_sun100.step,P05_sun100.dxf,按工艺卡滚齿 节圆建模
+P06_spacer,1,GB 45 steel,P06_spacer.step,P06_spacer.dxf,实测配磨
+P07_Hspindle,1,GB 45 steel,P07_Hspindle.step,P07_Hspindle.dxf,按首件工艺卡
+P08_Hnut,2,304 SS,P08_Hnut.step,P08_Hnut.dxf,两处共用 锁紧后复测
+P09_pinion20,1,C360 brass,P09_pinion20.step,P09_pinion20.dxf,按工艺卡滚齿 节圆建模
+P10_deck,1,6061-T6,P10_deck.step,P10_deck.dxf,按首件工艺卡
+P11_Larm,1,6061-T6,P11_Larm.step,P11_Larm.dxf,按首件工艺卡
+P12_Rarm,1,6061-T6,P12_Rarm.step,P12_Rarm.dxf,按首件工艺卡
+P13_Vsocket,1,6061-T6,P13_Vsocket.step,P13_Vsocket.dxf,待滑环图纸确认
+P14_Lcheek,1,6061-T6,P14_Lcheek.step,P14_Lcheek.dxf,按首件工艺卡
+P15_Rcheek,1,6061-T6,P15_Rcheek.step,P15_Rcheek.dxf,按首件工艺卡
+P16_Vdrive,1,6061-T6,P16_Vdrive.step,P16_Vdrive.dxf,待实测扭矩和轴端尺寸
+P17_Vjournal,1,GB 45 steel,P17_Vjournal.step,P17_Vjournal.dxf,按首件工艺卡
+P18_Mi10,1,POM-C,P18_Mi10.step,P18_Mi10.dxf,机型专用 待验真机
+P18_S20FE,1,POM-C,P18_S20FE.step,P18_S20FE.dxf,机型专用 待验真机
+P19_Mi10,1,PC clear,P19_Mi10.step,P19_Mi10.dxf,机型专用 待验真机
+P19_S20FE,1,PC clear,P19_S20FE.step,P19_S20FE.dxf,机型专用 待验真机
+P20_powerback,1,FR4 plain,P20_powerback.step,P20_powerback.dxf,按首件工艺卡
+P21_board,1,FR4 plain,P21_board.step,P21_board.dxf,按首件工艺卡

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双轴云台 A4 · ONE · 竖装</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20312f;background:#e8ebe9;font:15px system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1210px;margin:auto;padding:clamp(14px,3vw,38px)}
+header,nav,label,.row,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:22px}header strong{font-size:21px;letter-spacing:.04em}header small{color:#667872}
+.tag{font:600 13px ui-monospace,monospace;background:#163d36;color:white;border-radius:7px;padding:7px 10px}
+section{display:grid;grid-template-columns:1fr 345px;min-height:610px;border-radius:26px;overflow:hidden;box-shadow:0 8px 35px #3145410b}
+#scene{position:relative;background:radial-gradient(ellipse at 48% 35%,#f7f7f2,#d9dedb 88%);min-height:580px}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.hint,.model{position:absolute;left:24px;color:#5d6e69;font-size:13px;pointer-events:none}.hint{bottom:20px}.model{top:21px;font-size:12px;letter-spacing:.1em}
+aside{background:#fff;padding:32px 26px;display:flex;flex-direction:column}
+h1{font-size:26px;letter-spacing:.04em;margin:0 0 6px}
+p{color:#566865;line-height:1.75;font-size:14px;margin:0 0 22px}
+nav{padding:4px;background:#edf1ef;border-radius:12px;gap:1px}
+button{font:inherit;border:0;color:#344f49;border-radius:9px;padding:11px 9px;cursor:pointer;background:#edf1ef}
+button:hover{filter:brightness(.95)}nav button{flex:1;white-space:nowrap;font-size:14px}
+nav button[aria-pressed=true]{background:white;color:#123d35;box-shadow:0 2px 6px #17372c14;font-weight:600}
+#detail{margin:15px 0 6px;min-height:70px;font-size:13px}
+label{font-weight:600;font-size:15px;margin:9px 0 4px}output{font:600 18px ui-monospace,monospace;color:#116554}
+input{width:100%;accent-color:#167769;margin:6px 0 3px;cursor:ew-resize}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#75827e;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.actions{margin:12px 0}.actions button{flex:1}#run{background:#145749;color:white;flex:1.6}
+#finish{border-top:1px solid #dde5e1;padding-top:18px;margin-top:auto;font-size:13px}
+#finish button{width:28px;height:28px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+#finish button[aria-pressed=true]{outline:1.5px solid #336255;outline-offset:3px}
+footer{font-size:12px;color:#62716e;margin:16px 3px 0;flex-wrap:wrap}
+@media(max-width:810px){section{grid-template-columns:1fr}#scene{min-height:clamp(365px,55vh,570px)}aside{padding:20px}header small{display:none}header strong{font-size:18px}h1{font-size:23px}.hint,.model{font-size:11px;left:12px}.hint{bottom:10px}.model{top:10px}#detail{min-height:0}}
+aside{position:relative;padding:23px 24px}aside h1{font-size:23px}aside>p{margin-bottom:12px}
+#detail{min-height:90px;margin:10px 0 12px;border:1px solid #dce7e1;border-radius:12px;padding:11px 12px;background:#f6f9f8;color:#35564c;line-height:1.56;font-size:13px;overflow-wrap:anywhere}
+#detail strong{font-size:16px;display:block;margin-bottom:4px;color:#133a33}
+#detail small{display:block;color:#61736f;margin:5px 0}
+#detail button{padding:6px 11px;font-size:13px;background:#e0ebe6;margin-right:7px}#detail b{color:#ac4619}
+#scene{isolation:isolate;overflow:hidden}
+#leads,#notes{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#notes button{position:absolute;pointer-events:auto;border:1px solid #c6d6ce;background:#fffffffa;color:#153e36;font-size:13px;padding:5px 9px;box-shadow:0 2px 7px #153b3310;display:flex;align-items:center;gap:6px;white-space:nowrap;border-radius:7px;max-width:34%}
+#notes button[hidden]{display:none}
+#notes span{overflow:hidden;text-overflow:ellipsis}
+#notes em{font:600 11px ui-monospace,monospace;color:#267765}
+#notes .chosen,#notes button:hover{background:#124638;border-color:#124638;color:white}
+#notes .chosen em,#notes button:hover em{color:#f8d393}
+#notes .chosen{background:#943e13;border-color:#943e13}
+#toolbar{position:absolute;display:flex;align-items:center;justify-content:space-between;top:14px;left:16px;right:16px}
+#toolbar button{padding:7px 11px;font-size:13px;background:#ffffffed;border:1px solid #cedad6;color:#154436;font-weight:600}
+#toolbar button[aria-pressed=true]{background:#174e40;color:white;border-color:#174e40}
+#toolbar button+button{margin-left:6px}
+#toolbar .model{position:static;font-size:12px}
+#tip{position:absolute;background:#123a34;color:white;font-size:13px;border-radius:7px;padding:6px 11px;pointer-events:none;box-shadow:0 3px 8px #11382c20;max-width:95%}
+#directory{position:absolute;inset:0;padding:18px 15px;background:#fff;z-index:1}
+#directory:not([hidden]){display:flex;flex-direction:column}
+#directory input{width:100%;cursor:text;border-radius:8px;padding:10px;font-size:14px;border:1px solid #adcbc0;margin:11px 0}
+#directory p{font-size:12px;margin-bottom:8px}
+#list{overflow:auto;overscroll-behavior:contain;flex:1}
+#list h3{background:#eef3f0;margin:4px 0;padding:6px 9px;color:#48635c;font-size:12px;border-radius:4px}
+#list button{display:flex;font-size:14px;gap:5px;align-items:center;width:100%;background:none;text-align:left;padding:9px 6px;border-bottom:1px solid #f2f4f3}
+#list b{min-width:63px;color:#117362;font:600 12px ui-monospace,monospace}
+#list button:hover,#list button[aria-pressed=true]{background:#deeee8}
+#finder{white-space:nowrap}
+#closeDir{padding:7px 11px}
+#scene .hint{left:0;width:100%;text-align:center;bottom:13px;font-size:12px}
+#notes button:focus-visible,#toolbar button:focus-visible{outline:3px solid #ce7224}
+@media(max-width:950px){#notes button{font-size:12px;padding:5px 6px}#notes em{display:none}}
+@media(max-width:810px){#scene{min-height:clamp(410px,57vh,590px)}aside{padding:17px 19px}#directory{padding:16px}#detail{min-height:0}#toolbar{left:10px;right:10px;top:10px}#toolbar .model{letter-spacing:0;font-size:11px}#toolbar button{padding:7px 9px}#notes button{font-size:11px}aside>p{display:none}aside>h1{margin-bottom:10px;font-size:19px}}
+@media(max-width:370px){#toolbar .model{display:none}#toolbar{justify-content:flex-end}}
+</style>
+<main>
+<header><div class="row"><span class="tag">A4 · ONE</span><strong>一体式手机云台</strong></div><small>部件图解　 /　点击模型查看名称和用途</small></header>
+<section>
+<div id="scene"><canvas aria-label="双轴云台交互模型，可拖动改变视角"></canvas><svg id="leads" aria-hidden="true"></svg><div id="notes"></div><div id="toolbar"><span class="model">小米 10　/　竖装</span><div><button id="toggleLabels" aria-pressed="true">标注已开</button><button id="finder" aria-controls="directory" aria-expanded="false">部件目录 · 82</button></div></div><span class="hint">点选查看部件 · 拖动旋转 · 滚轮缩放</span><div id="tip" hidden></div></div>
+<aside>
+<h1>双轴连续旋转</h1>
+<p>单口 USB-C PD　 /　单颗 ESP32<br>底座取电　·　转台控制　·　夹背充电</p>
+<nav><button data-mode="0" aria-pressed="true">整机</button><button data-mode="1">查看传动</button><button data-mode="2">看内部</button></nav>
+<div id="detail" aria-live="polite"></div>
+<div id="directory" hidden><div class="row"><strong>部件目录</strong><span id="found"></span><button id="closeDir">关闭</button></div>
+<input type="search" id="query" aria-label="搜索部件" placeholder="输入名称、位号或型号">
+<p>按安装位置分组，点击可透视定位。数量按模型实体统计，同一元件的本体与按钮可能分开显示。</p><div id="list"></div></div>
+<select aria-label="装配分步" id="stage" style="width:100%;padding:9px;background:white;border:1px solid #ccc;border-radius:6px;font:inherit" onchange="selectMode(mode)">
+<option value="6">全部装好 · 模拟运动</option><option value="1">01　底座与面板</option><option value="2">02　下层及水平传动</option><option value="3">03　上层与控制器</option><option value="4">04　立柱、侧板与俯仰电机</option><option value="5">05　托架与俯仰传动</option></select>
+<label for="pan">水平旋转 <output id="a">0°</output></label>
+<input id="pan" type="range" min="-720" max="720" value="0" step="1">
+<div class="scale"><span>−720°</span><span>0°</span><span>+720°</span></div>
+<label for="tilt">俯仰翻转 <output id="b">0°</output></label>
+<input id="tilt" type="range" min="-720" max="720" value="0" step="1">
+<div class="scale"><span>−720°</span><span>0°</span><span>+720°</span></div>
+<div class="actions"><button id="run">▶　连续旋转</button><button id="reset">复位</button></div>
+<div class="row" id="finish"><span id="finishname">雾白 · 暖铜</span><div class="row">
+<button data-color="0" aria-label="暖瓷白" aria-pressed="true" style="background:#e9e6dd"></button>
+<button data-color="1" aria-label="石墨灰" style="background:#414a50"></button>
+<button data-color="2" aria-label="雾松绿" style="background:#799a8e"></button></div></div>
+</aside></section>
+<footer><span>底板 300 × 260 mm　 ·　俯仰轴距底板下表面 351.5 mm　 ·　滑杆范围仅用于演示</span><span>外壳与占位验证　/　首件待测</span></footer></main>
+<script>
+const el=s=>document.querySelector(s), c=el('canvas'),ctx=c.getContext('2d'),pan=el('#pan'),tilt=el('#tilt');
+const catalog=@@LABELS@@;
+const raw=@@MESH@@;
+const unpack=(x,T)=>new T(Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer);
+const parts=raw.map(([g,n,col,p,v,i],k)=>{
+ const vertices=unpack(v,Int16Array);
+ const [ref,title,desc,zone,step,spec]=catalog[n];
+ const min=[Infinity,Infinity,Infinity],max=min.map(a=>-a);
+ for(let j=0;j<vertices.length;j+=6)for(let a=0;a<3;a++){min[a]=Math.min(min[a],vertices[j+a]*.02);max[a]=Math.max(max[a],vertices[j+a]*.02)}
+ const center=min.map((v,a)=>(v+max[a])/2),size=Math.hypot(...min.map((v,a)=>max[a]-v));
+ return {id:k+1,ref,title,desc,zone,step,spec,center,size,g,n,col,p,vertices,idx:unpack(i,Uint16Array),screen:new Float32Array(vertices.length),
+  hide:/^(P0|T0|2020|B_|btn_|port_|foot|post_case)/.test(n)}
+});
+const colors=[['雾白 · 暖铜','f6f5f0','c7d3d6','c78d56','e4bb88'],['石墨灰 · 钛银','45515a','333d45','93a2a9','c8d0d5'],['雾松绿 · 黄铜','83a89a','678c80','bc935b','efc891']];
+const detail=['可拖动查看正面的 Type-C 入口和急停。选择下方步骤查看内部装配。颜色为外观建议。','隐藏盖板和遮挡件。H 大轮固定，V 大轮带动手机。皮带显示名义路径。','橙色为滑环，绿色为主要电气件占位。切换装配步骤可分组查看。未画接线、紧固件、外部隔离罩。'];
+const deg=Math.PI/180, Z=@@Z@@;
+let mode=0,finish=0,yaw=.68,pitch=.30,zoom=1,drag,img,depth,queued=false,play=false,t0=0,pa=0,ta=0,stopTimer;
+let moving=false;
+const byName=Object.fromEntries(parts.map(p=>[p.n,p]));
+const zones=['固定底座','面板与输入','水平传动','转台电路','俯仰传动','手机夹具'];
+const ordered=zones.flatMap(zone=>parts.filter(p=>p.zone===zone));
+const markers=el('#notes'), leads=el('#leads'), tip=el('#tip'), dir=el('#directory'), search=el('#query');
+const trigger=el('#toggleLabels');
+let selected=null,solo=false,showNotes=true,ids,hand=false;
+const rank=[
+ 'btn_S0 port_C T07_dome T09_side B_device B_Vslip T02_lid P03_deck P01_base 2020_2 T08_pack T05_console P05_right btn_S2 btn_S3 B_Hslip T06_top P02_lower MH MV_BK',
+ 'V_60T V_belt V_20T MV_BK MH H_belt H_60T H_20T H_tube B_Hslip B_Vslip V_tube KFL_bottom KFL_top SHF_base_upper',
+ 'B_U2 B_PD B_EF B_K0 B_USB B_K4 B_U3 B_DRVH B_DRVV B_Hslip B_Vslip B_C1 B_U4 B_BU2 btn_S0 B_K5 MH MV_BK'
+].map(x=>x.split(' '));
+const pins=parts.map(p=>{
+ const btn=document.createElement('button'), ref=document.createElement('em'),title=document.createElement('span');
+ ref.textContent=p.ref;ref.hidden=!p.ref;title.textContent=p.title;
+ btn.append(ref,title);btn.title=p.title+' · '+p.desc;
+ btn.onclick=()=>choose(p);markers.appendChild(btn);btn.hidden=true;
+ const g=document.createElementNS(leads.namespaceURI,'g');
+ g.innerHTML='<polyline fill="none" stroke-width="1.15"/><circle r="3.3" stroke="#fff" stroke-width="1.3"/>';
+ leads.appendChild(g);g.style.display='none';return {btn,g};
+});
+function annotate(w,h){
+ const {width,height}=c.getBoundingClientRect(),rx=width/w,ry=height/h;
+ const compact=width<540,inset=compact?7:16;
+ const lo=67,hi=height-53,space=compact?35:41;
+ const count=Math.min(Math.floor((hi-lo)/space)+1,compact?4:6);
+ for(const {btn,g} of pins){btn.hidden=true;g.style.display='none'}
+ if(!showNotes)return;
+ const pts=parts.map(p=>({p,area:0,x:0,y:0,best:Infinity}));
+ const jump=selected?1:play||moving?3:2;
+ // Sample the actual frontmost mesh pixels, even for parts with hollow centers.
+ for(let y=0;y<h;y+=jump)for(let x=0,j=y*w;x<w;x+=jump,j+=jump){
+  const id=ids[j];if(!id)continue;
+  const pt=pts[id-1];pt.x+=x;pt.y+=y;pt.area++;
+ }
+ for(const pt of pts){pt.x/=pt.area;pt.y/=pt.area}
+ for(let y=0;y<h;y+=jump)for(let x=0,j=y*w;x<w;x+=jump,j+=jump){
+  const id=ids[j];if(!id)continue;
+  const pt=pts[id-1],d=(pt.x-x)**2+(pt.y-y)**2;
+  if(d<pt.best){pt.best=d;pt.ax=(x+.5)*rx;pt.ay=(y+.5)*ry;}
+ }
+ const fav=rank[mode];
+ const order=pt=>pt.p===selected?-2:fav.includes(pt.p.n)?fav.indexOf(pt.p.n):100+1/pt.area;
+ const sides=[[],[]],used=new Set();
+ for(const pt of pts.filter(pt=>pt.area).sort((u,v)=>order(u)-order(v))){
+   const p=pt.p,key=p.ref||p.n,active=selected===p;
+   if(!active&&(selected||pt.area*jump*jump*rx*ry<18||used.has(key)))continue;
+   let side=+(pt.ax>=width/2);
+   if(active&&solo)side=+(pt.ax<width/2);
+   if(sides[side].length>=count&&Math.abs(pt.ax-width/2)<.10*width)side=1-side;
+   if(sides[side].length>=count)continue;
+   sides[side].push(pt);used.add(key);
+ }
+ sides.forEach((arr,right)=>{
+  arr.sort((a,b)=>a.ay-b.ay);
+  let prev=lo-space;
+  for(let i=0;i<arr.length;i++){
+    const {p,ax,ay}=arr[i], {btn,g}=pins[p.id-1];
+    const y=Math.max(prev+space,Math.min(hi-(arr.length-1-i)*space,ay));prev=y;
+    btn.className=p===selected?'chosen':'';
+    btn.hidden=false;btn.style.top=y+'px';btn.style.transform='translateY(-50%)';
+    btn.style.left=right?'auto':inset+'px';btn.style.right=right?inset+'px':'auto';
+    const edge=right?width-inset-btn.offsetWidth:inset+btn.offsetWidth;
+    const bend=edge+(ax-edge)*.43;
+    const color=selected===p?'#c55a23':'#367669';
+    g.style.display='';const l=g.firstChild,dot=g.lastChild;
+    l.setAttribute('stroke',color);l.setAttribute('points',edge+','+y+' '+bend+','+y+' '+ax+','+ay);
+    dot.setAttribute('fill',color);dot.setAttribute('cx',ax);dot.setAttribute('cy',ay);
+  }
+ });
+}
+function panel(){
+ const d=el('#detail');d.replaceChildren();
+ if(!selected){
+   d.textContent=detail[mode]+' 点击部件或标注查看用途和采购位号。';return;
+ }
+ const p=selected;
+ function add(tag,txt){const a=document.createElement(tag);a.textContent=txt;d.appendChild(a);return a}
+ add('strong',(p.ref?p.ref+' · ':'')+p.title);
+ add('b',p.zone+'　');add('span',p.desc);add('small',p.spec);
+ add('button',solo?'放回整机':'单独查看').onclick=()=>{solo=!solo;zoom=1;panel();draw()};
+ add('button','取消选择').onclick=clearPick;
+ const strip=add('div','');strip.className='row';strip.style.marginTop='8px';
+ for(const inc of [-1,1]){
+   const i=ordered.indexOf(p);
+   const b=document.createElement('button');b.textContent=inc<0?'‹ 上一件':'下一件 ›';
+   b.onclick=()=>choose(ordered[(i+inc+ordered.length)%ordered.length],solo);
+   strip.appendChild(b);
+   if(inc<0)strip.append((i+1)+' / '+ordered.length);
+ }
+}
+function clearPick(){if(solo)zoom=1;selected=null;solo=false;panel();draw()}
+function choose(p,alone=false){
+ running(false);tip.hidden=true;solo=alone;selected=p;
+ if(!shown(p)){el('#stage').value=6;selectMode(0,true)}
+ if(zoom>1||solo)zoom=1;
+ panel();draw();
+}
+function index(){
+ const list=el('#list'),text=search.value.toLowerCase().trim();
+ list.replaceChildren();let total=0;
+ for(const zone of zones){
+  const found=parts.filter(p=>p.zone===zone&&[p.title,p.zone,p.ref,p.n,p.desc,p.spec].join(' ').toLowerCase().includes(text));
+  if(!found.length)continue;
+  const h=document.createElement('h3');h.textContent=zone+'  ·  '+found.length;list.appendChild(h);
+  for(const p of found){
+   const b=document.createElement('button');const ref=document.createElement('b');ref.textContent=p.ref||'示意';
+   b.append(ref,p.title);b.title=p.desc;b.setAttribute('aria-pressed',p===selected);
+   b.onclick=()=>{directory(false);choose(p);if(innerWidth<=810)el('#scene').scrollIntoView({block:'start'})};list.appendChild(b);total++;
+  }
+ }
+ el('#found').textContent=total+' / '+parts.length;
+ if(!total)list.textContent='未找到对应模型部件，请换用名称或位号。';
+}
+function directory(open){
+ dir.hidden=!open;el('#finder').setAttribute('aria-expanded',String(open));
+ if(open){running(false);index();search.focus({preventScroll:true});search.select();if(innerWidth<=810)dir.scrollIntoView({block:'nearest'})}
+ else el('#finder').focus({preventScroll:true})
+}
+function hit(e){
+ const r=c.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*c.width),y=Math.floor((e.clientY-r.top)/r.height*c.height);
+ if(!ids||x<0||y<0||x>=c.width||y>=c.height)return null;
+ return parts[ids[y*c.width+x]-1]||null;
+}
+function hover(e){
+ const p=hit(e);tip.hidden=!p||play||e.pointerType==='touch';
+ c.style.cursor=p?'pointer':'grab';if(tip.hidden)return;
+ tip.textContent=(p.ref?p.ref+'  ·  ':'')+p.title;
+ const r=c.getBoundingClientRect();
+ tip.style.left=Math.max(5,Math.min(c.clientWidth-tip.offsetWidth-6,e.clientX-r.left+12))+'px';
+ tip.style.top=Math.max(5,e.clientY-r.top-tip.offsetHeight-10)+'px';
+}
+trigger.onclick=()=>{showNotes=!showNotes;trigger.setAttribute('aria-pressed',String(showNotes));trigger.textContent=showNotes?'标注已开':'显示标注';draw()};
+el('#finder').onclick=()=>directory(dir.hidden);
+el('#closeDir').onclick=()=>directory(false);
+search.oninput=index;
+search.onkeydown=e=>{if(e.key==='Enter')el('#list button')?.click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!dir.hidden)directory(false);else clearPick()}});
+function shown(p){
+ return p.step<=+el('#stage').value&&(mode===0||mode===1&&!p.hide||mode===2&&(p.p||['MH','MV_BK'].includes(p.n)));
+}
+
+function draw(fast=false){
+ if(fast){moving=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{moving=false;draw()},140)}
+ if(queued)return;queued=true;requestAnimationFrame(paint);
+}
+function paint(t){
+ queued=false;
+ if(play){
+  const dt=Math.min(100,t-t0);t0=t;
+  if((Math.floor(t/8000)%2)===0)pa+=dt*.01125;else ta+=dt*.01125;
+  if(pa>720)pa-=720;if(ta>720)ta-=720;
+  pan.value=Math.round(pa);tilt.value=Math.round(ta);
+ }
+ const factor=(moving||play)?.86:Math.min(2,Math.max(1.65,devicePixelRatio));
+ const w=Math.round(c.clientWidth*factor),h=Math.round(c.clientHeight*factor);
+ if(!w||!h)return;
+ if(!img||img.width!==w||img.height!==h){c.width=w;c.height=h;img=ctx.createImageData(w,h);depth=new Float32Array(w*h);ids=new Uint8Array(w*h)}
+ const scale=(solo?Math.min(w,h)*.66/selected.size:Math.min(w/610,h/670))*zoom, px=img.data;
+ ids.fill(0);px.fill(0);depth.fill(Infinity);
+ const ax=-tilt.value*deg,az=pan.value*deg,cp=Math.cos(pitch),sp=Math.sin(pitch),ct=Math.cos(ax),st=Math.sin(ax);
+ const cy=h*.495,cz0=176;
+ // Project each subassembly about its real joint axis. Local axes: -Y toward observer.
+ let centerX=w/2,centerY=cy;
+ if(solo){
+   const [x,y,z]=selected.center,a=yaw+(selected.g?az:0);
+   const yy=selected.g===2?y*ct-(z-Z)*st:y,zz=selected.g===2?Z+y*st+(z-Z)*ct:z;
+   centerX-=(x*Math.cos(a)-yy*Math.sin(a))*scale;
+   centerY+=((zz-cz0)*cp+(x*Math.sin(a)+yy*Math.cos(a))*sp)*scale;
+ }
+ const render=solo?[selected]:selected?[...parts.filter(p=>p!==selected),selected]:parts;
+ for(const item of render){
+  if(!shown(item))continue;
+  const {id,g,n,col,p,vertices:v,idx,screen:q}=item;
+  // Draw the selected shape through occluders while retaining self-occlusion.
+  if(item===selected&&!solo)depth.fill(Infinity);
+  let color=col;
+  const slot=['faf8f1','f8f5ed','e7e5dd','b99a71','d5b789'].indexOf(col);
+  if(slot>0)color=colors[finish][slot];
+  if(mode===2&&/lead_in|plug_in|phone_USB|elbow|post_H/.test(n))color='e88132';
+  if(mode===2&&/pickup_|pad_[HV]|bus/.test(n))color='367d70';
+  if(item===selected&&!solo)color="ff892e";
+  const rgb=parseInt(color,16),red=rgb>>16,green=(rgb>>8)&255,blue=rgb&255;
+  const glossy=/lens|glass|island|optic|frame/.test(n),metal=/rim|trim|bezel|ring_|button|flange|boss|bearing|journal/.test(n);
+  const a=yaw+(g?az:0),ca=Math.cos(a),sa=Math.sin(a);
+  for(let j=0;j<v.length;j+=6){
+   let x=v[j]*.02,y=v[j+1]*.02,z=v[j+2]*.02,nx=v[j+3]*.001,ny=v[j+4]*.001,nz=v[j+5]*.001;
+   if(g===2){
+    const r=y*ct-(z-Z)*st;z=Z+y*st+(z-Z)*ct;y=r;
+    const m=ny*ct-nz*st;nz=ny*st+nz*ct;ny=m
+   }
+   const yy=x*sa+y*ca, xx=x*ca-y*sa;
+   q[j]=centerX+xx*scale;q[j+1]=centerY-((z-cz0)*cp+yy*sp)*scale;q[j+2]=yy*cp-(z-cz0)*sp;
+   const lx=nx*ca-ny*sa,ly=nx*sa+ny*ca,up=ly*sp+nz*cp,facing=-ly*cp+nz*sp;
+   const light=Math.max(0,-.53*lx+.48*facing+.7*up);
+   let diffuse=.66+.33*light+.115*up+.095*Math.max(lx,0);
+   let spec=Math.pow(Math.max(0,-.29*lx+.86*facing+.413*up),metal?27:14)*(metal?83:glossy?45:16);
+   spec+=Math.pow(Math.max(0,lx*.79+facing*.59+up*.16),16)*(metal?74:glossy?34:14);
+   if(n==='back_glass')spec+=Math.max(0,(z-Z)/80*24+6);
+   if(n==='light'){diffuse=1.1;spec=21}
+   if(n.startsWith('yoke')&&z<73&&nz>0)diffuse-=.11*Math.exp(-((x/30)**2+(y/40)**2));
+   q[j+3]=diffuse;q[j+4]=spec;
+  }
+  for(let f=0;f<idx.length;f+=3){
+   const i=idx[f]*6,j=idx[f+1]*6,k=idx[f+2]*6;
+   const x0=q[i],y0=q[i+1],z0=q[i+2],x1=q[j],y1=q[j+1],x2=q[k],y2=q[k+1];
+   const dx1=x1-x0,dy1=y1-y0,dx2=x2-x0,dy2=y2-y0,area=dx1*dy2-dx2*dy1;
+   if(area>=-.00001)continue;
+   const l=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),r=Math.min(w-1,Math.floor(Math.max(x0,x1,x2)));
+   const top=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),bottom=Math.min(h-1,Math.floor(Math.max(y0,y1,y2)));
+   const du=dy2/area,dv=-dy1/area;
+   for(let y=top;y<=bottom;y++){
+    let u=(l-x0)*du-(y-y0)*dx2/area,v=(l-x0)*dv+(y-y0)*dx1/area;
+    for(let x=l;x<=r;x++,u+=du,v+=dv){
+     if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+     const d=z0+u*(q[j+2]-z0)+v*(q[k+2]-z0),pos=y*w+x;
+     if(d>=depth[pos])continue;depth[pos]=d;ids[pos]=id;
+     const b=1-u-v,lum=b*q[i+3]+u*q[j+3]+v*q[k+3],spec=b*q[i+4]+u*q[j+4]+v*q[k+4];
+     px[pos*4]=red*lum+spec;px[pos*4+1]=green*lum+spec;px[pos*4+2]=blue*lum+spec;px[pos*4+3]=255
+    }
+   }
+  }
+ }
+ // Subtle short-range contact shading along joints.
+ if(!moving&&!play){
+  const offsets=[1,-1,w,-w,4,-4,4*w,-4*w,10,-10,10*w,-10*w];
+  for(let i=0;i<depth.length;i++){
+   const d=depth[i];if(!isFinite(d))continue;
+   let count=0;
+   for(const off of offsets){const delta=d-depth[i+off];if(delta>2&&delta<43)count++}
+   const ao=1-.034*count;px[i*4]*=ao;px[i*4+1]*=ao;px[i*4+2]*=ao;
+  }
+ }
+ ctx.putImageData(img,0,0);
+ annotate(w,h);
+ if(mode===0&&!solo&&pitch>0){
+  ctx.save();ctx.globalCompositeOperation='destination-over';ctx.translate(w/2,cy+cz0*cp*scale);ctx.scale(scale,scale*Math.max(.1,sp));
+  const gradient=ctx.createRadialGradient(0,0,32,0,0,116);
+  gradient.addColorStop(0,'#17241f80');gradient.addColorStop(.49,'#17241f50');gradient.addColorStop(1,'#17241f00');
+  ctx.fillStyle=gradient;ctx.fillRect(-120,-120,240,240);ctx.restore();
+ }
+ el('#a').value=pan.value+'°';el('#b').value=tilt.value+'°';
+ if(play)draw()
+}
+function running(v){tip.hidden=true;play=v;t0=performance.now();pa=+pan.value;ta=+tilt.value;el('#run').textContent=v?'Ⅱ　暂停':'▶　连续旋转';draw()}
+function selectMode(k,keep=false){
+ if(!keep){selected=null;solo=false}tip.hidden=true;
+ mode=k;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ panel();draw()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(+b.dataset.mode));
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{
+ finish=+b.dataset.color;el('#finishname').textContent=colors[finish][0];
+ document.querySelectorAll('[data-color]').forEach(e=>e.setAttribute('aria-pressed',e===b));selectMode(0)
+});
+c.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ tip.hidden=true;c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch,hit(e)];hand=false;
+};
+c.onpointermove=e=>{
+ if(!drag)return hover(e);
+ if(!e.isPrimary)return;
+ const dx=e.clientX-drag[0],dy=e.clientY-drag[1];if(!hand&&Math.hypot(dx,dy)<5)return;
+ hand=true;c.style.cursor='grabbing';yaw=drag[2]+.01*dx;pitch=Math.max(-1.55,Math.min(1.55,drag[3]+.01*dy));draw(true);
+};
+c.onpointerup=e=>{
+ if(!drag||!e.isPrimary)return;
+ if(!hand){if(drag[4])choose(drag[4]);else clearPick()}
+ drag=null;c.style.cursor='grab';
+};
+c.onpointerleave=()=>tip.hidden=true;
+c.onlostpointercapture=()=>{drag=null;draw()};
+c.onwheel=e=>{tip.hidden=true;e.preventDefault();zoom=Math.min(2.6,Math.max(.5,zoom*Math.exp(-.001*e.deltaY)));draw(true)};
+pan.oninput=tilt.oninput=()=>{running(false);draw(true)};
+el('#run').onclick=()=>running(!play);
+el('#reset').onclick=()=>{running(false);pan.value=tilt.value=0;yaw=.68;pitch=.30;zoom=1;el("#stage").value=6;selectMode(0)};
+new ResizeObserver(()=>draw()).observe(c);
+window.onresize=()=>draw();selectMode(0)
+</script></html>

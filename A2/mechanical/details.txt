@@ -1,0 +1,21 @@
+P01|304 SS|OD240 T8 / bore 38|4x D4.5 PCD52 @45 CB8x4.5 bottom|4x D4.5 PCD194 @45 CB8x4.5 top|4x M3 PCD48 @0 bottom depth6|6x D3.4 PCD219.45 @0
+P02|6061-T6|OD62 x41 / bore 36|2x seats D42 H7 x7 both ends|4x M4 PCD52 @45 each end depth12|Seat coaxiality 0.02 / Ra0.8
+P03|6061-T6|OD58x5 + OD34x12 / D22.3 THRU|4x D3.4 PCD48 @0|3x M3 radial @0 120 240, 11 from flange face|Nylon tips only - confirm slip stator
+P04|PA12 SLS|OD234 ID228 H57|6x bottom M3 PCD219.45 @0 depth10|Boss OD12 H16, tap after printing
+P05|POM-C|GEAR BLANK OD102 x10 / D38 THRU|m1 Z100 PA20 x0 ISO full depth|4x D4.5 PCD52 @45 CB8x4.5 top|STEP OD100 IS PITCH ONLY - HOB TEETH
+P06|304 SS|OD32.4 ID30.1 L27 match grind|Match actual race shoulder gap|End parallel 0.01
+P07|304 SS|D24 THRU, OD30 k5 seats Z8..15/42..49|M30x1 Z2..8, OD32.4 Z49..61|OD62 Z61..68 / 4x M4 PCD48 @45|Seat TIR 0.015 / shoulder r0.2 max
+P08|304 SS|QTY 2 / OD36 T6 ID M30x1-6H|4x D2.5 spanner cuts PCD35 @45|STEP shows major thread diameter|OD32.4 contact lands H0.4 both ends
+P09|C360 brass|GEAR BLANK OD22 x10 + OD15x13|m1 Z20 PA20 x0 ISO full depth|D5 H7 THRU M3 radial 4 from gear face|STEP OD20 IS PITCH ONLY - HOB TEETH
+P10|6061-T6|OD242 T8 / D28 / 4x D4.5 PCD48 @45|CB8x4.5 top / motor center X0 Y60.10|D23 + 31 square 4x D3.4 CB6.2x3.4 bot|6x D4.5 X+/-93 Y0,+/-23 CB8x4.5 bot|4x M3 X+/-62 Y-85,-23
+P11|6061-T6|10 x68 x230 / axis 194 above foot|D22.8 +31 square 4x D3.4 CB6.2x3.4 in|Foot 3x M4 depth16 Y0,+/-23|Bore center Y0 Z270 global
+P12|6061-T6|10 x68 x230 / axis 194 above foot|D38 THRU, D42 H7x7 from inboard|4x M3 PCD52 @45|Foot 3x M4 depth16 Y0,+/-23
+P13|6061-T6|OD62x5 + OD34x12 / D22.3 THRU|4x D3.4 PCD52 @45|3x M3 radial @0 120 240, 11 from flange face|Nylon tips only - confirm slip stator
+P14|6061-T6|10 x44 x64 / 4x M3 Y+/-12 dZ+/-15|2x D3.4 Y-10 dZ+/-26|Origin on tilt axis
+P15|6061-T6|10 x44 x64 / 4x M3 Y+/-12 dZ+/-15|2x D3.4 Y-10 dZ+/-26|D24 + cable outlet W12 deburr R1
+P16|6061-T6|OD48x6 + OD20x16 / D5 H7|4x D3.4 Y+/-12 dZ+/-15|M4 radial 6 from shaft end
+P17|304 SS|D24 THRU OD48x6 OD32.4x18|OD30 k5 x7 + M30x1 x6|4x D3.4 Y+/-12 dZ+/-15|Seat TIR 0.015 / shoulder r0.2 max
+P18|POM-C|108 x198 R6 / floor T6 / port W32|10x M3 X+/-47 dZ0,+/-50,+/-88 depth8|4x side M3 Y-10 dZ+/-26 depth9|4x rear M3 X+/-32 dZ+/-35 depth4|Reliefs per STEP / test on dummy first
+P19|PC clear|108 x198 R6 T4 / port W32|10x D3.4 X+/-47 dZ0,+/-50,+/-88|Edge R0.5 / use soft pads
+P20|FR4 plain|76 x84 T2 R3 / 4x D3.3 X+/-32 dZ+/-35|6x 3x6 slots X+/-32 dZ0,+/-20|Power module strap plate
+P21|FR4 plain|135 x76 T2 / 4x D3.4|X+/-62 Y+/-31 from board center|Mount via 6mm standoffs / fit wiring boards

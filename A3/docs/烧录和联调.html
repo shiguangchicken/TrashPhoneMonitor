@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A3 · 烧录和联调</title><style>body{margin:0;background:#f1f5f4;color:#1c323a;font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif}main{margin:16px auto 45px;max-width:920px;padding:clamp(18px,4vw,50px);background:white;border-top:5px solid #17806a}nav{background:#112f38;padding:14px 4%;display:flex;flex-wrap:wrap;gap:20px}nav a{color:#e6f7f3;font-size:14px;text-decoration:none}img{width:100%;height:auto;max-width:870px;display:block;margin:0 auto}h1{line-height:1.35;margin-top:0}h2{border-top:1px solid #c9dbd5;padding-top:20px;margin-top:40px;color:#066d5b;line-height:1.4}li{margin:.6em 0}a{color:#006c5d;text-underline-offset:4px}strong{color:#9b3b0e}table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}th{background:#19424b;color:white}td,th{padding:10px;border:1px solid #d8e1df;vertical-align:top;text-align:left;min-width:85px}pre{overflow:auto;padding:12px;font-size:13px;background:#eef2f4}@media print{nav{display:none}main{border:none;margin:0;padding:0}body{font-size:10pt}img{max-width:126mm}h2,h1{break-after:avoid}li,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><nav><a href="../index.html">A3　首页</a><a href="../docs/采购说明.html">先读采购条件</a><a href="../release/buy.html">询价</a><a href="../release/图纸.html">平板图</a><a href="../release/review.html">三维</a><a href="../docs/在家组装.html">图解组装</a><a href="../docs/电气与线束.html">接线</a><a href="../docs/验证报告.html">验证</a></nav><main><h1>A3-DIY 烧录及联调</h1>
+<h2>产线分板</h2>
+<p>仅适用于新购 ESP32-DevKitC-32E、经典 ESP32、4 MB，底座 U1 和转台 U2 贴不同标签。烧录时断开动力、继电器、外部 5 V 与 USB 以外电源。使用合并镜像前核对 SHA256SUMS，命令中的串口按实物逐一确认。本镜像包含 bootloader、分区表、boot_app0 和 app。<strong>只在空白样机板首烧使用，写 0 地址将覆盖现有配置和配对数据。</strong> A1 的单应用镜像不可混用。</p>
+<pre><code class="language-bash"># esptool.py 4.5.1，下面两个路径分别替换成已确认的不同串口
+esptool.py --chip esp32 --port /dev/ttyUSB_BASE write_flash 0x0 release/images/base-factory-0x0.bin
+esptool.py --chip esp32 --port /dev/ttyUSB_BASE verify_flash 0x0 release/images/base-factory-0x0.bin
+esptool.py --chip esp32 --port /dev/ttyUSB_HEAD write_flash 0x0 release/images/head-factory-0x0.bin
+esptool.py --chip esp32 --port /dev/ttyUSB_HEAD verify_flash 0x0 release/images/head-factory-0x0.bin
+</code></pre>
+<ol>
+<li>U2 可先在无驱动、无动力的独立 USB 台架上配对。ARM 断开，串口 115200，相机手机蓝牙选 TPM-A2。核对双方六位数后在请求发出 15 秒内先释放再按 PAIR。拒绝预按、超时、ARM 闭合、旧式 PIN。只登记一台手机，存入 NVS 后停止公开发现。需要更换时由维护人员在隔离台架清除专用测试板配对数据、两端取消绑定并重新登记。相机应用的吊销不清除 ESP32 绑定。</li>
+<li>接回控制线路前拔掉 USB。生产测试串口只接隔离 3.3 V UART 的 RX/TX 和参考地，不给开发板重复供电。固定控制箱调试时看 PD 寄存器、IN、BUS、V 和 RUN，按电气工艺卡做静态验证。</li>
+<li>仅在有独立保护的台架上用已配对的经典蓝牙 SPP 测试端。单字节发送，无换行，约每 60 ms 一次。先发 S 表示操作者已松手，再用单次 L/R/U/D 表示新的左/右/上/下按下，随后对应小写 l/r/u/d 续报。松手立即发 S。上游失去遥控许可时发送英文句点，禁止自动重放大写。发生超时、断线、重启或错误帧后，先检查现场、撤销 ARM 并重新确认松手，再允许新操作。</li>
+<li>急停锁止，ARM 断开，负载有独立支承。通过检验单对应的电子负载及空载项后，解锁急停，等待有效合同稳定，按固定箱 START。U2 启动后保持 ARM 断开至少 2 秒。确认测试端连接、已松手和防护有效后再闭合 ARM。每次只操作一个方向，松开后等 0.5 秒再换向。严禁用手阻挡运动机构验证力矩。首件不允许无人监护运行。</li>
+<li>验证初次配对、非登记设备拒绝、丢包、遥控掉线、CPU 卡顿、驱动过热、掉电、开关卡死、断线后重新连接不自动启动。用逻辑分析仪同时采集 STEP、EN、松闸、U4 输出和 K5 触点，配合角度记录测停距。手机软件由委托方另行安排。</li>
+</ol></main></html>

@@ -1,0 +1,11 @@
+V contact outage, generic load and phone-side capacitance
+V1 src 0 5.1
+Rlead src v .2
+S1 v phone ctrl 0 sw
+.model sw sw(ron=.001 roff=1e9 vt=.5)
+Vs ctrl 0 pulse(1 0 100u 2n 2n 20u 1m)
+Cphone phone 0 100u
+Bload phone 0 I=1.5*min(1,v(phone)/4)
+.tran .05u 400u
+.measure tran low min v(phone)
+.end

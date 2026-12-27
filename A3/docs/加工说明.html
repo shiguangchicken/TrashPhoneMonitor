@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A3 · 加工说明</title><style>body{margin:0;background:#f1f5f4;color:#1c323a;font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif}main{margin:16px auto 45px;max-width:920px;padding:clamp(18px,4vw,50px);background:white;border-top:5px solid #17806a}nav{background:#112f38;padding:14px 4%;display:flex;flex-wrap:wrap;gap:20px}nav a{color:#e6f7f3;font-size:14px;text-decoration:none}img{width:100%;height:auto;max-width:870px;display:block;margin:0 auto}h1{line-height:1.35;margin-top:0}h2{border-top:1px solid #c9dbd5;padding-top:20px;margin-top:40px;color:#066d5b;line-height:1.4}li{margin:.6em 0}a{color:#006c5d;text-underline-offset:4px}strong{color:#9b3b0e}table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}th{background:#19424b;color:white}td,th{padding:10px;border:1px solid #d8e1df;vertical-align:top;text-align:left;min-width:85px}pre{overflow:auto;padding:12px;font-size:13px;background:#eef2f4}@media print{nav{display:none}main{border:none;margin:0;padding:0}body{font-size:10pt}img{max-width:126mm}h2,h1{break-after:avoid}li,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><nav><a href="../index.html">A3　首页</a><a href="../docs/采购说明.html">先读采购条件</a><a href="../release/buy.html">询价</a><a href="../release/图纸.html">平板图</a><a href="../release/review.html">三维</a><a href="../docs/在家组装.html">图解组装</a><a href="../docs/电气与线束.html">接线</a><a href="../docs/验证报告.html">验证</a></nav><main><h1>A3-DIY　单套来图询价单</h1>
+<p>共 5 块平板、4 件打印件，均各一。仅供首件报价，委托人确认外购样件接口及报价后开料。仅按本包版本，装配模型和外购件不用加工。单位 mm，禁止缩放。报价请分别列出材料、切割与钻孔、打印、后处理、运费及交期。不做外观喷涂或阳极氧化。达不到的尺寸先沟通。</p>
+<table>
+<thead>
+<tr>
+<th>件号</th>
+<th>外形 / 材质</th>
+<th>工作内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>300×260×12 桦木多层板</td>
+<td>平整无空鼓，封边防潮，中心孔供固定轴穿过</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>120×110×6 6061-T6</td>
+<td>下层，4 个隔离柱孔、2 个轴承座孔和中心孔</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>260×250×6 同材</td>
+<td>上层，注意偏置电机长槽及控制板四孔</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>120×240×6 同材</td>
+<td>左侧带电机槽，槽端靠下</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>120×240×6 同材</td>
+<td>右侧带滑环支架两孔，孔组靠上</td>
+</tr>
+<tr>
+<td>T01 / T02</td>
+<td>PETG 托架和盖框</td>
+<td>背面加强筋、横向穿轴孔和台肩不得删改</td>
+</tr>
+<tr>
+<td>T03 / T04</td>
+<td>PETG 开口夹和桥夹</td>
+<td>开口缝留通，不粘死，夹持尺寸依实物试配</td>
+</tr>
+</tbody>
+</table>
+<h2>给切割店</h2>
+<p>DXF 为 1∶1 净轮廓，闭合多段线含圆弧和圆。孔位.csv 与图纸.html 用于核对。横竖正向见图，原点 P01～03 为板中心，P04～05 为下边中点。板厚以表为准，均为通孔和通槽，无折弯、内螺纹、沉孔或左右镜像要求。STEP 为独立复核件。孔序可查坐标表，不用把图号刻上板。</p>
+<p>铝板外形 ±0.3、厚度 ±0.15，孔中心各向 ±0.15、通孔和槽宽 +0.2/0，纵槽总长 ±0.2，同一 KFL 孔对中心距 48±0.15，板面翘曲≤0.4。木板外形 ±0.8、厚度 ±0.5，孔位 ±0.25，孔径 +0.3/0，SHF 孔距 36±0.2。要求成品尺寸，卖家补切缝。小孔和窄槽如切不准，改钻孔或铣槽，禁止自行放大。正反去毛刺、外露边轻倒钝约 0.3，贴可移除标签。先回传 P03 和 P04 的 CAM 预览，确认 3.6×11.6 及 24×32 的纵槽未变成圆。底板脚接触同一平面。以上是设计要求，待店家确认工艺能力。</p>
+<h2>给打印店</h2>
+<p>STL 单位 mm，STEP 可对照。首件选韧性 PETG，0.4 喷嘴、层高 0.2、至少 6 圈壁、顶底各 6 层。T01、T03、T04 优先实心，与强度试算一致，T02 可 50% 以上。T01 长边平放，背筋朝下，托盘开口向上，对悬空背板及轴孔加可去支撑，T02 大面平放，T03 小口朝下，T04 桥板朝下。切片软件先将最低点落床。拒收开裂、分层、翘曲或残留支撑。外形及孔中心目标 ±0.25，先出同材料孔径试片，按样补偿收缩，不能整件随意缩放。</p>
+<p>T01 轴孔 Ø13.2，SHF 固定孔 Ø5.6，间距 36。托架内腔标称 78×165×12，M3 通孔四处横距 87、纵距 144。T03 套管 Ø12.3，T03/T04 滑环座 Ø22.5，T04 孔距 78。量实物后确认软衬压紧量。不得强压滑环。小孔清理时勿削薄轴座。</p>
+<h2>给型材和光轴店（无车削图）</h2>
+<ul>
+<li>欧标 2020 槽 6，长度 240±0.2，4 根同批，等长差≤0.15，端面垂直，底端中心攻 M5 有效深≥15。配槽 6 的 M5 螺母 16 个。</li>
+<li>304 圆空心精密轴，外 Ø11.98～12.00、内通 Ø8 以上，长 180 和 80 各一。实心光轴同外径长 90 一根。长度 ±0.3，直线度目标每根≤0.10，端部去毛刺，管口内外倒钝、清屑，试穿 6 根实际引线。不接受有明显焊筋的装饰管。买不到符合外径的现货时先反馈，不要擅自磨细或更换轴承型号。</li>
+</ul></main></html>

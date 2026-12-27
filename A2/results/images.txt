@@ -1,0 +1,26 @@
+esptool.py v4.5.1
+Wrote 0x58310 bytes to file release/images/base-factory-0x0.bin, ready to flash to offset 0x0
+Segment 5: len 0x0e828 load 0x40080000 file_offs 0x00039ab0 [IRAM]
+Checksum: 03 (valid)
+Validation Hash: 693e775254691babf0f11b0c02356ca70d795374fc0524d3ee28924d4516b866 (valid)
+esptool.py v4.5.1
+Wrote 0x118320 bytes to file release/images/head-factory-0x0.bin, ready to flash to offset 0x0
+Segment 5: len 0x1a518 load 0x40080000 file_offs 0x000eddd0 [IRAM]
+Checksum: 64 (valid)
+Validation Hash: f8fac245cafd31667dd034846082df349305165f2841b5bdc516c3be1f8f0d44 (valid)
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1

@@ -1,0 +1,6 @@
+BOM refs checked, 89 symbols / 77 nets / 310 pin entries. 4 SVG sheets agree with CSV.
+Power test subset 16 min V 18.4136
+25 STEP read back, 2 x 41 assembly solids + 23 part solids valid. 27 DXF in mm, no errors or fixes.
+18 physical checks pending. File validation only.
+P11 outer 20 N: mean bore ux -0.120626 mm; 5 to 3.5 mm relative change 0.0864%
+P12 outer 20 N: mean bore ux 0.120442 mm; 5 to 3.5 mm relative change 0.0271%

@@ -1,0 +1,5 @@
+motor 48 46
+usb 80 43
+brake 48 36
+startup 108 108
+power 648 337

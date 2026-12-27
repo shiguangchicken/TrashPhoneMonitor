@@ -1,0 +1,46 @@
+﻿位号,数量,制造商及订货型号,用途,采购状态与核对点,资料或订货入口,淘宝搜索词,淘宝搜索入口
+PS,1,Anker 715 A2663,65W 单口PD,当地插脚与认证另核 实测20V固定档3A以上,https://www.anker.com/products/a2663,安克 A2663 65W 国标 20V,https://s.taobao.com/search?q=%E5%AE%89%E5%85%8B%20A2663%2065W%20%E5%9B%BD%E6%A0%87%2020V
+J0,1,国产 C-C 60W 3A 1m,适配器输入线,满足PD 20V 3A 优先复用现有合格线,,双Type-C 60W 3A 1米,https://s.taobao.com/search?q=%E5%8F%8CType-C%2060W%203A%201%E7%B1%B3
+PD,1,Adafruit 5807,HUSB238,切开电压和电流默认跳线并实测 20V 3A,https://www.adafruit.com/product/5807,Adafruit 5807 HUSB238 I2C,https://s.taobao.com/search?q=Adafruit%205807%20HUSB238%20I2C
+EF,1,Texas Instruments TPS2663-166EVM,电子保险及反灌保护,用CH1 2A档 下单前确认供货与板版次,https://www.ti.com/tool/TPS2663-166EVM,德州仪器 TPS2663-166EVM,https://s.taobao.com/search?q=%E5%BE%B7%E5%B7%9E%E4%BB%AA%E5%99%A8%20TPS2663-166EVM
+U1 U2,2,Espressif ESP32-DevKitC-32E,4MB 经典蓝牙,底座和头部固件不同,https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32E/12091810,深圳优信电子 乐鑫 ESP32-DevKitC-32E 4MB,https://s.taobao.com/search?q=%E6%B7%B1%E5%9C%B3%E4%BC%98%E4%BF%A1%E7%94%B5%E5%AD%90%20%E4%B9%90%E9%91%AB%20ESP32-DevKitC-32E%204MB
+BU1 BU2,2,金升阳 K7805-2000R3,固定箱及转台5V,立式3脚 8–36V输入 5V 2A 另购CI1/2 CO1/2 禁止采购输入上限18V的1500版,https://item.szlcsc.com/1060534.html,金升阳 K7805-2000R3 正品 5V 2A,https://s.taobao.com/search?q=%E9%87%91%E5%8D%87%E9%98%B3%20K7805-2000R3%20%E6%AD%A3%E5%93%81%205V%202A
+DRVH DRVV,2,国产 DRV8825 StepStick 双R100,两路步进驱动,必须核丝印芯片和采样电阻 只收R100及16脚匹配版 含散热片 排针 两块同批 拒收A4988,https://www.ti.com/lit/ds/symlink/drv8825.pdf,DRV8825 紫色 R100 32细分 带散热片,https://s.taobao.com/search?q=DRV8825%20%E7%B4%AB%E8%89%B2%20R100%2032%E7%BB%86%E5%88%86%20%E5%B8%A6%E6%95%A3%E7%83%AD%E7%89%87
+MH,1,宇辉 42BYGH47-401A 单出轴 5D,水平轴,先核前轴22±0.5mm和扁位 正面31方 M3 2相4线1.8° 1.5A 先购1台,https://www.sfy188.com/index.php?file=mall&homepage=13989774545a&itemid=2743,温州市宇辉电机 42BYGH47-401A 单出轴 5D,https://s.taobao.com/search?q=%E6%B8%A9%E5%B7%9E%E5%B8%82%E5%AE%87%E8%BE%89%E7%94%B5%E6%9C%BA%2042BYGH47-401A%20%E5%8D%95%E5%87%BA%E8%BD%B4%205D
+MV,1,宇辉 42BYGH47-401A 双出轴 5D,俯仰轴,与BK成套询价 约束见国内采购说明 禁止单买裸机上机,https://www.sfy188.com/index.php?file=mall&homepage=13989774545a&itemid=2743,温州市宇辉电机 42BYGH47-401A 双出轴,https://s.taobao.com/search?q=%E6%B8%A9%E5%B7%9E%E5%B8%82%E5%AE%87%E8%BE%89%E7%94%B5%E6%9C%BA%2042BYGH47-401A%20%E5%8F%8C%E5%87%BA%E8%BD%B4
+BK,1,锦昌和 42系列 24V失电制动器 待配轴定号,MV后轴制动,询价项 未确认具体尾码 额定静保持≥0.50Nm 功耗≤5W 含安装件 必须卖家配套并提供图纸及断电试验,https://tao.hooos.com/search?w=%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA+%E5%A4%B1%E7%94%B5%E5%88%B9%E8%BD%A6,Jche锦昌和电气 42 步进电机 24V 永磁失电制动器,https://s.taobao.com/search?q=Jche%E9%94%A6%E6%98%8C%E5%92%8C%E7%94%B5%E6%B0%94%2042%20%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%2024V%20%E6%B0%B8%E7%A3%81%E5%A4%B1%E7%94%B5%E5%88%B6%E5%8A%A8%E5%99%A8
+U3,1,金升阳 URB2424YMD-10WR3,抱闸24V 10W,卧式无散热片标准单路版 原厂图逐脚核验 不能沿用E1 接CI3 CO3,https://item.szlcsc.com/1060505.html,金升阳 URB2424YMD-10WR3,https://s.taobao.com/search?q=%E9%87%91%E5%8D%87%E9%98%B3%20URB2424YMD-10WR3
+CI1 CI2,2,22uF 50V X7R,两只5V模块输入,靠近模块 焊转接片 核验直流偏压下有效容量,,22uF 50V X7R 贴片电容 转接板,https://s.taobao.com/search?q=22uF%2050V%20X7R%20%E8%B4%B4%E7%89%87%E7%94%B5%E5%AE%B9%20%E8%BD%AC%E6%8E%A5%E6%9D%BF
+CO1 CO2,2,22uF 10V X7R,两只5V模块输出,靠近模块 焊转接片 核验直流偏压下有效容量,,22uF 10V X7R 贴片电容 转接板,https://s.taobao.com/search?q=22uF%2010V%20X7R%20%E8%B4%B4%E7%89%87%E7%94%B5%E5%AE%B9%20%E8%BD%AC%E6%8E%A5%E6%9D%BF
+CI3,1,100uF 50V 105℃低阻电解,U3输入,靠近U3检查极性,,100uF 50V 低阻 105度 电解,https://s.taobao.com/search?q=100uF%2050V%20%E4%BD%8E%E9%98%BB%20105%E5%BA%A6%20%E7%94%B5%E8%A7%A3
+CO3,1,10uF 50V 105℃低阻电解,U3输出,靠近U3检查极性,,10uF 50V 低阻 105度 电解,https://s.taobao.com/search?q=10uF%2050V%20%E4%BD%8E%E9%98%BB%20105%E5%BA%A6%20%E7%94%B5%E8%A7%A3
+H V,2,Senring M220-0605,无凸缘六路5A滑环,优先询样 厂商目录型号 先索样件尺寸图及安装批复 不可选A法兰版,https://www.senring.com/capsule-slip-ring/m220.html,森瑞普 M220-0605 6路5A 无法兰 导电滑环,https://s.taobao.com/search?q=%E6%A3%AE%E7%91%9E%E6%99%AE%20M220-0605%206%E8%B7%AF5A%20%E6%97%A0%E6%B3%95%E5%85%B0%20%E5%AF%BC%E7%94%B5%E6%BB%91%E7%8E%AF
+BRG,3,HRB 61806-2RS,30×42×7双密封轴承,3只 同批 测起动阻力 供货图核挡肩圆角和密封面,https://www.caloc.cn/price/SKF-618062RS,HRB 哈尔滨 61806-2RS 30 42 7,https://s.taobao.com/search?q=HRB%20%E5%93%88%E5%B0%94%E6%BB%A8%2061806-2RS%2030%2042%207
+BU3,1,DFRobot DFR0884,手机5V供电,USB-A 只用单口 禁用第二口 先验证手机净充电,https://www.dfrobot.com/product-2375.html,DFRobot DFR0884 5V 3A 降压,https://s.taobao.com/search?q=DFRobot%20DFR0884%205V%203A%20%E9%99%8D%E5%8E%8B
+W1,1,国产 USB-A 转弯头 Type-C 0.3m,手机普通5V供电,合规成品线 确认出线方向和弯头尺寸 测温升及压降,,USB A转Type-C 弯头 30cm 充电数据线,https://s.taobao.com/search?q=USB%20A%E8%BD%ACType-C%20%E5%BC%AF%E5%A4%B4%2030cm%20%E5%85%85%E7%94%B5%E6%95%B0%E6%8D%AE%E7%BA%BF
+S0,1,Schneider Electric XB5AS8444,转动复位急停2NC,安装在固定控制箱 复位不得自行启动,https://www.se.com/us/en/product/XB5AS8444/,施耐德 XB5AS8444 急停 2常闭,https://s.taobao.com/search?q=%E6%96%BD%E8%80%90%E5%BE%B7%20XB5AS8444%20%E6%80%A5%E5%81%9C%202%E5%B8%B8%E9%97%AD
+S1 S3,2,Omron B3F-1000,START和PAIR,瞬时常开 防误触,https://components.omron.com/,Omron B3F-1000,https://s.taobao.com/search?q=Omron%20B3F-1000
+S2,1,国产 MTS-102 两档保持,ARM保持开关,中脚与一个端脚通断 余脚绝缘 按实际开关核对,,MTS-102 两档 拨动开关,https://s.taobao.com/search?q=MTS-102%20%E4%B8%A4%E6%A1%A3%20%E6%8B%A8%E5%8A%A8%E5%BC%80%E5%85%B3
+K1 K2 K3 K4 K5,5,Omron G5LE-1 DC5,5V线圈转换型继电器,只用COM NO 实测浪涌与释放时间,https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf,Omron G5LE-1 DC5,https://s.taobao.com/search?q=Omron%20G5LE-1%20DC5
+Q1-Q5,5,AOS AO3400A,SOT23 N沟,配转接片 1G 2S 3D 按实物核对,https://www.aosmd.com/,AOS AO3400A,https://s.taobao.com/search?q=AOS%20AO3400A
+D1-D5 DB,6,Vishay 1N4007-E3/54,线圈续流二极管,阴极带环 DB跨抱闸线圈 量测释放延迟,https://www.vishay.com/,Vishay 1N4007-E3/54,https://s.taobao.com/search?q=Vishay%201N4007-E3/54
+DZ,1,Vishay 1N4746A-E3/54,18V稳压管,反向串入24V检测 不能当精密窗口,https://www.vishay.com/,Vishay 1N4746A-E3/54,https://s.taobao.com/search?q=Vishay%201N4746A-E3/54
+OK1 OK2,2,Lite-On LTV-817-C,光耦DIP4,方向按1脚圆点,https://www.liteon.com/,Lite-On LTV-817-C,https://s.taobao.com/search?q=Lite-On%20LTV-817-C
+U4,1,Texas Instruments CD74HC123E,看门狗DIP16,单稳脉冲 实测宽度,https://www.ti.com/lit/ds/symlink/cd74hc123.pdf,Texas Instruments CD74HC123E,https://s.taobao.com/search?q=Texas%20Instruments%20CD74HC123E
+C1 C2 C3 C4 C5 C6,6,Panasonic EEU-FR1V222L,2200uF 35V,极性件 检查尺寸及ESR,https://industrial.panasonic.com/,Panasonic EEU-FR1V222L,https://s.taobao.com/search?q=Panasonic%20EEU-FR1V222L
+CMH CMV,2,Panasonic EEU-FR1H101,100uF 50V,贴近驱动器VMOT,https://industrial.panasonic.com/,Panasonic EEU-FR1H101,https://s.taobao.com/search?q=Panasonic%20EEU-FR1H101
+CA1 CA2 CA3 CD,4,KEMET C315C104M5U5TA,0.1uF 50V,ADC滤波及IC去耦,https://www.kemet.com/,KEMET C315C104M5U5TA,https://s.taobao.com/search?q=KEMET%20C315C104M5U5TA
+CW,1,WIMA MKS2 1uF 63V 5%,单稳定时电容,薄膜间距5mm,https://www.wima.de/,WIMA MKS2 1uF 63V 5%,https://s.taobao.com/search?q=WIMA%20MKS2%201uF%2063V%205%25
+R0,1,ARCOL HS50 15R J,15欧50W,固定到铝散热板 按脉冲能量校核,https://www.arcolresistors.com/,铝壳电阻 50W 15欧 5%,https://s.taobao.com/search?q=%E9%93%9D%E5%A3%B3%E7%94%B5%E9%98%BB%2050W%2015%E6%AC%A7%205%25
+F1,1,Littelfuse 0297003.WXNV,3A MINI 32V,配同系列保险座,https://www.littelfuse.com/,Littelfuse 0297003.WXNV,https://s.taobao.com/search?q=Littelfuse%200297003.WXNV
+F2,1,Littelfuse 0297002.WXNV,2A MINI 32V,配同系列保险座,https://www.littelfuse.com/,Littelfuse 0297002.WXNV,https://s.taobao.com/search?q=Littelfuse%200297002.WXNV
+RH1 RH2 RH3,3,82k 0.1% 0.25W金属膜,ADC上臂,按阻值公差采购,,82k 0.1% 0.25W金属膜,https://s.taobao.com/search?q=82k%200.1%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RL1 RL2 RL3,3,10k 0.1% 0.25W金属膜,ADC下臂,按阻值公差采购,,10k 0.1% 0.25W金属膜,https://s.taobao.com/search?q=10k%200.1%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RG1-RG5,5,100R 1% 0.25W金属膜,栅极串阻,标准件,,100R 1% 0.25W金属膜,https://s.taobao.com/search?q=100R%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RP1-RP5 RD1-RD3,8,47k 1% 0.25W金属膜,下拉,标准件,,47k 1% 0.25W金属膜,https://s.taobao.com/search?q=47k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RU1-RU5 RB1 RB2,7,10k 1% 0.25W金属膜,上拉及泄放,标准件,,10k 1% 0.25W金属膜,https://s.taobao.com/search?q=10k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RI1 RI2,2,4.7k 1% 0.25W金属膜,I2C上拉,合并板载上拉核算,,4.7k 1% 0.25W金属膜,https://s.taobao.com/search?q=4.7k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RO1,1,820R 1% 0.25W金属膜,固定箱急停状态,标准件,,820R 1% 0.25W金属膜,https://s.taobao.com/search?q=820R%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RO2,1,1k 1% 0.25W金属膜,抱闸电源检测,标准件,,1k 1% 0.25W金属膜,https://s.taobao.com/search?q=1k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+RW,1,220k 1% 0.25W金属膜,单稳定时,标准件,,220k 1% 0.25W金属膜,https://s.taobao.com/search?q=220k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+KIT,1套,详见装配文件,线材保护管保险座转接板紧固及夹垫,按线长和外壳现场配作,,绝缘洞洞板 套管 端子 排针,https://s.taobao.com/search?q=%E7%BB%9D%E7%BC%98%E6%B4%9E%E6%B4%9E%E6%9D%BF%20%E5%A5%97%E7%AE%A1%20%E7%AB%AF%E5%AD%90%20%E6%8E%92%E9%92%88

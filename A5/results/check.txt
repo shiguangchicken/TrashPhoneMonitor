@@ -1,0 +1,9 @@
+BOM refs checked, 69 symbols / 64 nets / 245 pin entries. 3 SVG sheets agree with CSV.
+116 BOM search links checked offline
+DC subset 48/48, minima 18.29275 18.27244
+15 STEP valid, both 90 solids. 5 DXF mm closed. 8 STL every edge shared twice.
+Plate FEA lateral average displacement change <2% between two finest meshes
+20 physical checks not performed
+Tray FEA and mechanical screen tables present.
+P03 deck FEA present, 12 carrier holes agree, static USB subset 18/18
+P03 fine vs middle load-face displacement change <1.2%, SVG parse and wire and thermal tables checked.

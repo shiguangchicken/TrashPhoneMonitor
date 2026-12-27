@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" font-family="sans-serif" fill="#1d3d46">
+<rect width="1120" height="760" fill="white"/>
+<text x="40" y="52" font-size="26" font-weight="bold">A5　/　T05 前脸与 M17 固定防护接口</text><text x="1070" y="49" text-anchor="end">询价示意　·　单位 mm　·　请勿量图</text>
+<path d="M40 73H1080 M40 365H1080 M40 691H1080" stroke="#98bab7"/>
+<text x="44" y="111" font-size="19">01　正视　　T05 宽 164，连盖 28.5 高，前面 Y = −130，X = 0 为 P01 中线</text>
+<g transform="translate(550 265) scale(5 -5)" fill="#eff4f3" stroke="#22545c" stroke-width=".3">
+<rect x="-82" y="0" width="164" height="26"/><rect x="-82" y="26" width="164" height="2.5" fill="#e9b888"/>
+<rect x="-92" y="-12" width="184" height="12" fill="#cedcdf"/>
+<g fill="white"><rect x="-57.5" y="10.5" width="13" height="7"/><circle cx="32" cy="14" r="3.3"/><circle cx="58" cy="14" r="3.7"/></g>
+<path d="M-90 14H90 M0 -13V29" stroke-dasharray="2 1" stroke-width=".15"/>
+</g>
+<g text-anchor="middle" font-size="17"><text x="295" y="244">Type-C　13 × 7</text><text x="710" y="244">S2　Ø6.6</text><text x="840" y="244">S3　Ø7.4</text>
+<text x="295" y="302">X −51</text><text x="710" y="302">+32</text><text x="840" y="302">+58</text></g>
+<text x="46" y="350">三孔同高 Z=26，距 T05 底 14。装好后验证插拔、拨杆两端、PAIR 回弹，实物对准后再贴面标。</text>
+<text x="44" y="403" font-size="19">02　侧剖　　左为操作者，右为机内。M17 取透明 PC，前凹槽净宽约 170，两侧、底部和后框封闭。</text>
+<g transform="translate(73 631) scale(2.8 -2.8)" stroke="#22545c" stroke-width=".6">
+<path d="M0 75V46 M130 46V40.5 M0 46H130V43H0Z M0 -10H130V-7H0Z M130 -7V12" stroke="#267972" fill="#9cccc8"/>
+<rect x="130" y="0" width="172" height="12" fill="#cedcdf"/>
+<rect x="130" y="12" width="62" height="28.5" fill="#f6e3ca"/>
+<rect x="113" y="21" width="17" height="10" fill="#243c46"/>
+<rect x="179" y="59.5" width="131" height="6" fill="#cedcdf"/>
+<path d="M176 51.5H310" stroke="#b05d20" stroke-dasharray="4 2"/>
+<path d="M0 20H93l-6 3m6 -3 -6 -3" fill="none"/>
+</g>
+<g font-size="16"><text x="94" y="483">凹槽上表面 Z=46，厚 3</text><text x="99" y="555">操作入口　深 130</text><text x="457" y="561">T05 / T06</text><text x="642" y="620">P01　Z=0～12</text><text x="598" y="439">P02 旋转范围示意</text><text x="654" y="514" fill="#994c19">紧固件下界 Z=51.5</text><text x="75" y="681">Y −260</text><text x="415" y="681">−130</text><text x="785" y="681">0　定轴</text></g>
+<text x="45" y="720">M17 内净宽、深、高至少 520 × 520 × 550。按桌夹、端口和实机复尺，后框仅露操作面，封闭周边缝隙。</text>
+<text x="45" y="746" fill="#994c19">图中略去各侧壁和支撑，非防护认证图。确认无法触及运动件、凹槽不变形且开关和插头可直接操作后方可试机。</text>
+</svg>

@@ -1,0 +1,7 @@
+A0 valid zip, entries 43
+A1 valid zip, entries 48
+A1 manifest and working tree match
+preview meshes 104
+camera all extracted entries match; same APK bytes: False
+viewer all extracted entries match; same APK bytes: False
+app partition byte-identical

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双轴云台 A3-DIY · 竖装</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#20312f;background:#e8ebe9;font:15px system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:1210px;margin:auto;padding:clamp(14px,3vw,38px)}
+header,nav,label,.row,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:22px}header strong{font-size:21px;letter-spacing:.04em}header small{color:#667872}
+.tag{font:600 13px ui-monospace,monospace;background:#163d36;color:white;border-radius:7px;padding:7px 10px}
+section{display:grid;grid-template-columns:1fr 345px;min-height:610px;border-radius:26px;overflow:hidden;box-shadow:0 8px 35px #3145410b}
+#scene{position:relative;background:radial-gradient(ellipse at 48% 35%,#f7f7f2,#d9dedb 88%);min-height:580px}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.hint,.model{position:absolute;left:24px;color:#5d6e69;font-size:13px;pointer-events:none}.hint{bottom:20px}.model{top:21px;font-size:12px;letter-spacing:.1em}
+aside{background:#fff;padding:32px 26px;display:flex;flex-direction:column}
+h1{font-size:26px;letter-spacing:.04em;margin:0 0 6px}
+p{color:#566865;line-height:1.75;font-size:14px;margin:0 0 22px}
+nav{padding:4px;background:#edf1ef;border-radius:12px;gap:1px}
+button{font:inherit;border:0;color:#344f49;border-radius:9px;padding:11px 9px;cursor:pointer;background:#edf1ef}
+button:hover{filter:brightness(.95)}nav button{flex:1;white-space:nowrap;font-size:14px}
+nav button[aria-pressed=true]{background:white;color:#123d35;box-shadow:0 2px 6px #17372c14;font-weight:600}
+#detail{margin:15px 0 6px;min-height:70px;font-size:13px}
+label{font-weight:600;font-size:15px;margin:9px 0 4px}output{font:600 18px ui-monospace,monospace;color:#116554}
+input{width:100%;accent-color:#167769;margin:6px 0 3px;cursor:ew-resize}
+.scale{display:flex;justify-content:space-between;font-size:12px;color:#75827e;font-variant-numeric:tabular-nums;margin-bottom:14px}
+.actions{margin:12px 0}.actions button{flex:1}#run{background:#145749;color:white;flex:1.6}
+#finish{border-top:1px solid #dde5e1;padding-top:18px;margin-top:auto;font-size:13px}
+#finish button{width:28px;height:28px;padding:0;border-radius:50%;box-shadow:inset 0 0 0 1px #0001}
+#finish button[aria-pressed=true]{outline:1.5px solid #336255;outline-offset:3px}
+footer{font-size:12px;color:#62716e;margin:16px 3px 0;flex-wrap:wrap}
+@media(max-width:810px){section{grid-template-columns:1fr}#scene{min-height:clamp(365px,55vh,570px)}aside{padding:20px}header small{display:none}header strong{font-size:18px}h1{font-size:23px}.hint,.model{font-size:11px;left:12px}.hint{bottom:10px}.model{top:10px}#detail{min-height:0}}
+</style>
+<main>
+<header><div class="row"><span class="tag">A3-DIY</span><strong>双轴监控云台</strong></div><small>竖装设计　 /　运动与供电评审</small></header>
+<section>
+<div id="scene"><canvas aria-label="双轴云台交互模型，可拖动改变视角"></canvas><span class="model">小米 10　/　竖装</span><span class="hint">拖动观察 · 滚轮缩放</span></div>
+<aside>
+<h1>双轴连续旋转</h1>
+<p>固定底座与右臂各安装一个胶囊滑环。<br>零件图、接线和首件检验见随包文件。</p>
+<nav><button data-mode="0" aria-pressed="true">整机</button><button data-mode="1">查看传动</button><button data-mode="2">供电模块</button></nav>
+<p id="detail"></p>
+<select aria-label="装配分步" id="stage" style="width:100%;padding:9px;background:white;border:1px solid #ccc;border-radius:6px;font:inherit" onchange="selectMode(0)">
+<option value="6">全部装好 · 模拟运动</option><option value="1">01　底板与定轴</option><option value="2">02　下层及水平传动</option><option value="3">03　上层、水平滑环与电机</option><option value="4">04　立柱、侧板与俯仰电机</option><option value="5">05　加装手机托架与俯仰传动</option></select>
+<label for="pan">水平旋转 <output id="a">0°</output></label>
+<input id="pan" type="range" min="-720" max="720" value="0" step="1">
+<div class="scale"><span>−720°</span><span>0°</span><span>+720°</span></div>
+<label for="tilt">俯仰翻转 <output id="b">0°</output></label>
+<input id="tilt" type="range" min="-720" max="720" value="0" step="1">
+<div class="scale"><span>−720°</span><span>0°</span><span>+720°</span></div>
+<div class="actions"><button id="run">▶　连续旋转</button><button id="reset">复位</button></div>
+<div class="row" id="finish"><span id="finishname">暖瓷白 · 香槟金</span><div class="row">
+<button data-color="0" aria-label="暖瓷白" aria-pressed="true" style="background:#e9e6dd"></button>
+<button data-color="1" aria-label="石墨灰" style="background:#414a50"></button>
+<button data-color="2" aria-label="雾松绿" style="background:#799a8e"></button></div></div>
+</aside></section>
+<footer><span>底板 300 × 260 mm　 ·　俯仰轴距底板下表面 351.5 mm　 ·　滑杆范围仅用于演示</span><span>布局模型，未放行生产</span></footer></main>
+<script>
+const el=s=>document.querySelector(s), c=el('canvas'),ctx=c.getContext('2d'),pan=el('#pan'),tilt=el('#tilt');
+const raw=@@MESH@@;
+const unpack=(x,T)=>new T(Uint8Array.from(atob(x),c=>c.charCodeAt(0)).buffer);
+const parts=raw.map(([g,n,col,p,v,i])=>{
+ const vertices=unpack(v,Int16Array);
+ return {g,n,col,p,vertices,idx:unpack(i,Uint16Array),screen:new Float32Array(vertices.length),
+  hide:/^(P0|T0|2020|B_board|B_USB|B_device|B_elbow|foot)/.test(n)}
+});
+const colors=[['暖瓷白 · 香槟金','faf8f1','efebe2','c49e6b','e9c58b'],['石墨灰 · 钛银','45515a','333d45','93a2a9','c8d0d5'],['雾松绿 · 黄铜','83a89a','678c80','bc935b','efc891']];
+const detail=['通用夹具，当前放入小米 10 外形块。先用下拉框查看各步新增件。紧固件、线束、外罩和控制箱未画出。','两轴均用 20 齿带 60 齿。水平大轮固定。皮带显示名义路径，未演示自转、啮合及伸长。','橙色是两只滑环，绿色是模块和弯头占位。H 下进上出，V 右进左出。仅以包络检查空间。'];
+const deg=Math.PI/180, Z=@@Z@@;
+let mode=0,finish=0,yaw=-.63,pitch=.26,zoom=1,drag,img,depth,queued=false,play=false,t0=0,pa=0,ta=0,stopTimer;
+let moving=false;
+function draw(fast=false){
+ if(fast){moving=true;clearTimeout(stopTimer);stopTimer=setTimeout(()=>{moving=false;draw()},140)}
+ if(queued)return;queued=true;requestAnimationFrame(paint);
+}
+function paint(t){
+ queued=false;
+ if(play){
+  const dt=Math.min(100,t-t0);t0=t;
+  if((Math.floor(t/8000)%2)===0)pa+=dt*.01125;else ta+=dt*.01125;
+  if(pa>720)pa-=720;if(ta>720)ta-=720;
+  pan.value=Math.round(pa);tilt.value=Math.round(ta);
+ }
+ const factor=(moving||play)?.86:Math.min(2,Math.max(1.65,devicePixelRatio));
+ const w=Math.round(c.clientWidth*factor),h=Math.round(c.clientHeight*factor);
+ if(!w||!h)return;
+ if(!img||img.width!==w||img.height!==h){c.width=w;c.height=h;img=ctx.createImageData(w,h);depth=new Float32Array(w*h)}
+ const scale=Math.min(w/510,h/645)*zoom, px=img.data;
+ px.fill(0);depth.fill(Infinity);
+ const ax=-tilt.value*deg,az=pan.value*deg,cp=Math.cos(pitch),sp=Math.sin(pitch),ct=Math.cos(ax),st=Math.sin(ax);
+ const cy=h*.495,cz0=197;
+ // Project each subassembly about its real joint axis. Local axes: -Y toward observer.
+ for(const {g,n,col,p,vertices:v,idx,screen:q,hide} of parts){
+  const stage=+el('#stage').value;
+  const step=/^(P01|foot|SHF_base|H_tube|H_stop|H_shim)/.test(n)?1:/^(P02|KFL_bottom|link|H_)/.test(n)?2:/^(P03|KFL_top|MH|B_H|T03|B_board)/.test(n)?3:/^(2020|P04|P05|KFL_|MV|V_20)/.test(n)?4:/^(B_|V_post|T02|T04)/.test(n)?6:5;
+  if(mode===0&&step>stage)continue;
+  if((mode===1&&hide)||(mode===2&&!p))continue;
+  let color=col;
+  const slot=['faf8f1','f8f5ed','e7e5dd','b99a71','d5b789'].indexOf(col);
+  if(slot>0)color=colors[finish][slot];
+  if(mode===2&&/lead_in|plug_in|phone_USB|elbow|post_H/.test(n))color='e88132';
+  if(mode===2&&/pickup_|pad_[HV]|bus/.test(n))color='367d70';
+  const rgb=parseInt(color,16),red=rgb>>16,green=(rgb>>8)&255,blue=rgb&255;
+  const glossy=/lens|glass|island|optic|frame/.test(n),metal=/rim|trim|bezel|ring_|button|flange|boss|bearing|journal/.test(n);
+  const a=yaw+(g?az:0),ca=Math.cos(a),sa=Math.sin(a);
+  for(let j=0;j<v.length;j+=6){
+   let x=v[j]*.02,y=v[j+1]*.02,z=v[j+2]*.02,nx=v[j+3]*.001,ny=v[j+4]*.001,nz=v[j+5]*.001;
+   if(g===2){
+    const r=y*ct-(z-Z)*st;z=Z+y*st+(z-Z)*ct;y=r;
+    const m=ny*ct-nz*st;nz=ny*st+nz*ct;ny=m
+   }
+   const yy=x*sa+y*ca, xx=x*ca-y*sa;
+   q[j]=w*.5+xx*scale;q[j+1]=cy-((z-cz0)*cp+yy*sp)*scale;q[j+2]=yy*cp-(z-cz0)*sp;
+   const lx=nx*ca-ny*sa,ly=nx*sa+ny*ca,up=ly*sp+nz*cp,facing=-ly*cp+nz*sp;
+   const light=Math.max(0,-.53*lx+.48*facing+.7*up);
+   let diffuse=.66+.33*light+.115*up+.095*Math.max(lx,0);
+   let spec=Math.pow(Math.max(0,-.29*lx+.86*facing+.413*up),metal?27:14)*(metal?83:glossy?45:16);
+   spec+=Math.pow(Math.max(0,lx*.79+facing*.59+up*.16),16)*(metal?74:glossy?34:14);
+   if(n==='back_glass')spec+=Math.max(0,(z-Z)/80*24+6);
+   if(n==='light'){diffuse=1.1;spec=21}
+   if(n.startsWith('yoke')&&z<73&&nz>0)diffuse-=.11*Math.exp(-((x/30)**2+(y/40)**2));
+   q[j+3]=diffuse;q[j+4]=spec;
+  }
+  for(let f=0;f<idx.length;f+=3){
+   const i=idx[f]*6,j=idx[f+1]*6,k=idx[f+2]*6;
+   const x0=q[i],y0=q[i+1],z0=q[i+2],x1=q[j],y1=q[j+1],x2=q[k],y2=q[k+1];
+   const dx1=x1-x0,dy1=y1-y0,dx2=x2-x0,dy2=y2-y0,area=dx1*dy2-dx2*dy1;
+   if(area>=-.00001)continue;
+   const l=Math.max(0,Math.ceil(Math.min(x0,x1,x2))),r=Math.min(w-1,Math.floor(Math.max(x0,x1,x2)));
+   const top=Math.max(0,Math.ceil(Math.min(y0,y1,y2))),bottom=Math.min(h-1,Math.floor(Math.max(y0,y1,y2)));
+   const du=dy2/area,dv=-dy1/area;
+   for(let y=top;y<=bottom;y++){
+    let u=(l-x0)*du-(y-y0)*dx2/area,v=(l-x0)*dv+(y-y0)*dx1/area;
+    for(let x=l;x<=r;x++,u+=du,v+=dv){
+     if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+     const d=z0+u*(q[j+2]-z0)+v*(q[k+2]-z0),pos=y*w+x;
+     if(d>=depth[pos])continue;depth[pos]=d;
+     const b=1-u-v,lum=b*q[i+3]+u*q[j+3]+v*q[k+3],spec=b*q[i+4]+u*q[j+4]+v*q[k+4];
+     px[pos*4]=red*lum+spec;px[pos*4+1]=green*lum+spec;px[pos*4+2]=blue*lum+spec;px[pos*4+3]=255
+    }
+   }
+  }
+ }
+ // Subtle short-range contact shading along joints.
+ if(!moving&&!play){
+  const offsets=[1,-1,w,-w,4,-4,4*w,-4*w,10,-10,10*w,-10*w];
+  for(let i=0;i<depth.length;i++){
+   const d=depth[i];if(!isFinite(d))continue;
+   let count=0;
+   for(const off of offsets){const delta=d-depth[i+off];if(delta>2&&delta<43)count++}
+   const ao=1-.034*count;px[i*4]*=ao;px[i*4+1]*=ao;px[i*4+2]*=ao;
+  }
+ }
+ ctx.putImageData(img,0,0);
+ if(mode===0&&pitch>0){
+  ctx.save();ctx.globalCompositeOperation='destination-over';ctx.translate(w/2,cy+cz0*cp*scale);ctx.scale(scale,scale*Math.max(.1,sp));
+  const gradient=ctx.createRadialGradient(0,0,32,0,0,116);
+  gradient.addColorStop(0,'#17241f80');gradient.addColorStop(.49,'#17241f50');gradient.addColorStop(1,'#17241f00');
+  ctx.fillStyle=gradient;ctx.fillRect(-120,-120,240,240);ctx.restore();
+ }
+ el('#a').value=pan.value+'°';el('#b').value=tilt.value+'°';
+ if(play)draw()
+}
+function running(v){play=v;t0=performance.now();pa=+pan.value;ta=+tilt.value;el('#run').textContent=v?'Ⅱ　暂停':'▶　连续旋转';draw()}
+function selectMode(k){
+ mode=k;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+ el('#detail').textContent=detail[k];draw()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>selectMode(+b.dataset.mode));
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{
+ finish=+b.dataset.color;el('#finishname').textContent=colors[finish][0];
+ document.querySelectorAll('[data-color]').forEach(e=>e.setAttribute('aria-pressed',e===b));selectMode(0)
+});
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+c.onpointermove=e=>{if(!drag)return;yaw=drag[2]+.01*(e.clientX-drag[0]);pitch=Math.max(-1.55,Math.min(1.55,drag[3]+.01*(e.clientY-drag[1])));draw(true)};
+c.onlostpointercapture=()=>{drag=null;draw()};
+c.onwheel=e=>{e.preventDefault();zoom=Math.min(2.6,Math.max(.5,zoom*Math.exp(-.001*e.deltaY)));draw(true)};
+pan.oninput=tilt.oninput=()=>{running(false);draw(true)};
+el('#run').onclick=()=>running(!play);
+el('#reset').onclick=()=>{running(false);pan.value=tilt.value=0;yaw=-.63;pitch=.26;zoom=1;el("#stage").value=6;selectMode(0)};
+window.onresize=()=>draw();selectMode(0)
+</script></html>

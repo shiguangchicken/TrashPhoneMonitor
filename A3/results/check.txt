@@ -1,0 +1,7 @@
+BOM refs checked, 96 symbols / 77 nets / 317 pin entries. 4 SVG sheets agree with CSV.
+109 BOM search links checked offline
+Power test subset 16 min V 18.4136
+11 STEP valid, both 53 solids. 5 DXF mm closed. 4 STL every edge shared twice.
+Plate FEA lateral average displacement change <2% between two finest meshes
+18 physical checks not performed
+Tray FEA and mechanical screen tables present.

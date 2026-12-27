@@ -1,0 +1,7 @@
+dropout 84 29
+unplug 36 18
+motor 48 46
+usb 150 66
+brake 48 36
+startup 108 108
+power 324 141

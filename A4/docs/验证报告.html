@@ -1,0 +1,101 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A4 · 验证报告</title><style>body{margin:0;background:#f1f5f4;color:#1c323a;font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif}main{margin:16px auto 45px;max-width:920px;padding:clamp(18px,4vw,50px);background:white;border-top:5px solid #17806a}nav{background:#112f38;padding:14px 4%;display:flex;flex-wrap:wrap;gap:20px}nav a{color:#e6f7f3;font-size:14px;text-decoration:none}img{width:100%;height:auto;max-width:870px;display:block;margin:0 auto}h1{line-height:1.35;margin-top:0}h2{border-top:1px solid #c9dbd5;padding-top:20px;margin-top:40px;color:#066d5b;line-height:1.4}li{margin:.6em 0}a{color:#006c5d;text-underline-offset:4px}strong{color:#9b3b0e}table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}th{background:#19424b;color:white}td,th{padding:10px;border:1px solid #d8e1df;vertical-align:top;text-align:left;min-width:85px}pre{overflow:auto;padding:12px;font-size:13px;background:#eef2f4}@media print{nav{display:none}main{border:none;margin:0;padding:0}body{font-size:10pt}img{max-width:126mm}h2,h1{break-after:avoid}li,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><nav><a href="../index.html">A4　首页</a><a href="../docs/采购说明.html">先读采购条件</a><a href="../release/buy.html">询价</a><a href="../release/图纸.html">平板图</a><a href="../release/review.html">三维</a><a href="../docs/在家组装.html">图解组装</a><a href="../docs/电气与线束.html">接线</a><a href="../docs/验证报告.html">验证</a></nav><main><h1>A4 ONE　首件验证报告</h1>
+<p>结论为<strong>允许询价、样件核对及断电试配</strong>。整机实测 0/20。仿真暴露出偏心、制动延时、总功率和台面固定风险。能否带真机要看 <a href="首件检验.csv">首件检验单</a>。以下数据全部来自模型或软件运行，未给卖家下单，也没有实物寿命或可靠性结论。</p>
+<h2>装得上吗</h2>
+<ul>
+<li>CadQuery / OpenCascade 生成两套各 82 个零部件实体的 STEP。两机采用共用夹框。用 <a href="../results/Mi10.csv">Mi10</a>、<a href="../results/S20FE.csv">S20FE</a> 分别在初始位对包围盒相交的 70 对实体做求交，最终无正体积重叠。新面板首次试装发现 F1 座与 S2 占位重合，调整后重算。手机仅为标称外形块，镜头、曲面、按键、插头出线和带壳情况未建模。</li>
+<li><a href="../results/sweep.csv">全周包络</a> 对两机的托架、盖、机身、模块、弯头及两夹座的包围盒各以 0.1° 步长绕 X 转 3600 点，并扣除角步间极值误差上界，另加半径 110 的约束线束。与电机、上转板等比较高度，与立柱和轴承座比较横向分区。台面与上部结构同步水平转，H 对固定零件用同轴和包络分层校核。护罩内宽深≥520，中心后移18，最窄处离轴242，线束扫掠半径限 220，余 22。高度余 48.5。大轮端面距 M6 圆头仅 1.7，考虑加工偏差后可能不足，必须逐件复测≥1.5，不能加头下垫片。没有做 3600² 次全实体动态接触求解。轴承、轮毂为简化几何，螺钉、束带、打印支撑残料与动态线束不能据此排除干涉。</li>
+<li><a href="../results/belts.csv">皮带</a> 用两圆外公切线和包角求节线总长，20/60 齿、节距 2，两中心距 89.089 和 159.492。假设节长误差 ±2、综合轴距误差 ±0.3，18 组最差仍有 2.68 mm 以上单向调节量，小轮包角&gt;160°。这是几何余量，未扣厂家所需张紧行程。未计算齿变形、疲劳、预张力或跳齿。先向供应商确认轮毂、带型和额定拉力。</li>
+<li><a href="../results/check.txt">文件复核</a> 检查 STEP 回读、DXF 单位/闭合/孔数、STL 边共享、采购链接的搜索参数、CSV 与三张引脚电路 SVG 的 70 符号、63 网络、249 端点一致性。不是对实物接线、网页库存和芯片脚位的独立认证。</li>
+</ul>
+<h2>结构会变形多少</h2>
+<p>Gmsh 4.13.1 二次四面体网格，CalculiX 2.21 C3D10 静力。以单件 STEP 网格化，载荷按节点等效合力与力矩分配，核算约束反力。各工况独立。数值为受载面节点，非整机最大变形。</p>
+<table>
+<thead>
+<tr>
+<th>工况</th>
+<th>方法和结果</th>
+<th>解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../results/plates.csv">P04/P05 侧板</a></td>
+<td>铝 E=68.9 GPa、ν=0.33，固定 8 个连接孔，载荷加在 KFL 两孔。7/5/4 mm 三档共 18 算例。20 N 法向时最细网格左右孔组平均位移 0.00080/0.00081 mm。另算竖向 50 N 加 500 N·mm 弯矩及单独制动 500 N·mm。</td>
+<td>刚性固定使结果偏硬。末两档侧移差小于 2%，局部应力未验证收敛。</td>
+</tr>
+<tr>
+<td><a href="../results/tray.csv">加筋 T01</a></td>
+<td>假设均质实心 PETG，E=1.3 GPa、ν=0.38。固定四个侧座螺栓孔，顶挡边分别受 10 N 纵向和 10 N 面外力。网格 5/4/3 mm。最细档面外受载区最大位移为 0.402 mm，纵向工况为 0.065 mm。</td>
+<td>最终面外工况积分点峰值约 6.92 MPa。未测真实材料、打印方向、层间剥离、温升和长期蠕变。不可据此确定安全系数。</td>
+</tr>
+<tr>
+<td><a href="../results/frame.csv">型材和轴</a></td>
+<td>理想悬臂，型材有效惯性矩 4500～8500 mm⁴，1～2 根分担。两根各 6500 mm⁴ 共受 20 N 时，220 mm 端部约 0.079 mm。Ø12/8 管按有效长 120、50 N 横载时约 0.183 mm，弯曲应力约 44 MPa。</td>
+<td>型材截面待核，非整机载荷反演。螺钉、底板、轴承间隙及夹紧处压瘪会改变结果。</td>
+</tr>
+<tr>
+<td><a href="../results/tip.csv">倾覆</a></td>
+<td>以脚距短边半宽 110 计算无夹具时的重力恢复矩与侧推矩。假设 6 kg、偏心 30 mm、高 500 处侧推 10 N，比例仅 0.94。</td>
+<td>存在倾覆工况，必须两点夹桌。未模拟夹具滑移或强度。</td>
+</tr>
+</tbody>
+</table>
+<h2>能否带动和刹住</h2>
+<p><a href="../results/torque.csv">扭矩筛选</a> 144 组中 <strong>59 组</strong>两轴达到 1.5 倍余量，85 组不足。用 mge、阻力矩和转动惯量乘加速度叠加，转动惯量按质量乘半径平方保守估计。水平质量限 6 kg、半径 0.22 m，翻转半径 0.11 m，假设效率 0.8，考虑 0.30 和 0.35 s 加速。没有使用保持扭矩代替运转扭矩。电机 5.625 rpm、输出 1.875 rpm。仅在热态电机可用 0.20 N·m，翻转质量≤0.85 kg、重心偏离≤12 mm、每轴总阻力≤0.08 N·m 的试算子集，16/16 达标，H、V 最低余量分别约 1.78、2.57。最坏一行俯仰带有效张力差约 9.78 N，水平约 14.14 N，不含预紧和制动冲击。实测力矩不够则停，不能仅靠调大电流。</p>
+<p><strong>配平要求比带动要求更严。</strong> <a href="../results/coast.csv">失电滑转</a> 假定电机瞬间失力、沿重力方向初速 11.25°/s、无阻力、重力矩取常数上界。0.85 kg、惯量 0.001 kg·m²、偏心 2 mm 时，制动建立前 20/50/100 ms 约为 0.42°/1.76°/5.90°。偏心 12 mm、50 ms 已约 7.73°。大角度只表示上界。未包括制动建立后的刹停距离、齿隙和皮带弹性。故配平目标≤2 mm，掉电至有效制动目标≤20 ms，热态实测总滑转≤2°且无持续漂移。失电瞬态需包含电容、K5 及 DB 续流，不能把通电释放等待 250 ms 当成刹住时间。若不达标，停止带载，改制动回路或在输出轴增加独立制动后重验。断带或轮毂松动时电机后闸不能锁住托架。</p>
+<h2>A4 电气与固件复算</h2>
+<p><strong>可试配范围</strong>取 19/20/21 V 三个输入点、H 和 V 每级实际回路各≤0.10 Ω，任一供电触点单次断续≤0.20 ms，转台≤16 W，手机 BU3 输入≤14 W。96 个离散组合全部通过。转台 H 最低 18.291 V，夹具 V 最低 17.750 V，稳态电流最高 1.625 A。热态必须量实物。没有给控制触点断续同样许可，H3 断续会撤销唤醒，H4/5/6 抖动可能使能中断。不得在 H1、H2 或 V1、V2 上并多余通道掩盖不良接触。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>通过数</th>
+<th>证据与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../results/startup.csv">启动</a></td>
+<td>108/108</td>
+<td>旧参数 <a href="../results/first/startup.csv">99/108</a>。最终改 EF C3 至 390 nF，H 主滤波 2200 µF，V 增加 220 µF。模型峰值最高约 1.921 A，判据低于 2.05 A 且末态 H≥18.2、V≥12 V。</td>
+</tr>
+<tr>
+<td><a href="../results/power.csv">供电断续</a></td>
+<td>337/648</td>
+<td>包括 0.2 Ω、过载及最长 5 ms 的应力试算。H 供电中断 2 或 5 ms 的组合全部不通过。V 断 5 ms 也全部失败。扩大限定子集到 0.5 ms 时 141/144，不能把 0.5 ms 作为验收值。</td>
+</tr>
+<tr>
+<td><a href="../results/motor.csv">电机热耗</a></td>
+<td>46/48</td>
+<td>用正余弦峰值电流平方乘热相阻，加上制动功率除效率和其他用电，16 W 为预算线。1.4 A、高阻、高热耗组合可能超限。</td>
+</tr>
+<tr>
+<td><a href="../results/usb.csv">手机供电</a></td>
+<td>43/80</td>
+<td>5 V 模块端电压、输出电流、W1 和 K4 串联总电阻静态扫值。手机口要求 4.75～5.25 V，按假定 85% 效率 BU3 输入≤14 W。低电压或长细线都会失败。实际充电电流由手机决定，未实现软件限功率。</td>
+</tr>
+<tr>
+<td><a href="../results/brake.csv">制动</a></td>
+<td>36/48</td>
+<td>ngspice 扫线圈 0.05～1.2 H、115.2/155.7 Ω、K5 有效断开 3/8/15 ms 和电流剩余 10%/25%。有 12 组仅电流衰减已超过 20 ms。通过组也没有包含摩擦片闭合、急停传播及传动响应。不得认定防坠已达标。</td>
+</tr>
+<tr>
+<td><a href="../results/controller.txt">主机测试</a></td>
+<td>通过</td>
+<td>400 次组合故障注入、10 组上电联锁含计时翻转、四方向各约 100 圈等效脉冲和 1000 次交替启停。断连、帧错误、配对窗口和互锁逻辑有覆盖。</td>
+</tr>
+<tr>
+<td><a href="../results/images.txt">固件镜像</a></td>
+<td>通过</td>
+<td>单 head 构建，校验应用映像并比对合并文件中应用段。没有连接真实 ESP32 烧录。</td>
+</tr>
+</tbody>
+</table>
+<h3>参数为何这样选</h3>
+<ul>
+<li><a href="../qa/power.py">ngspice 脚本</a> 用恒功率负载、方向性电流限制、0.21 Ω 固定等效电阻、H/V 标称总输入电容 2530/320 µF、ESR 45/80 mΩ。含估算模块电容。启动按 233/296/380 V/s、80% 和 120% 容量、3/5 W 控制负载、手机未接通。稳态按 80% 和 100% 容量，12 ms 时切断一个回路，观察至 115 ms。通过线为稳态电流&lt;2 A、H≥18.2 V、V≥12 V，V 末态偏差&lt;0.1 V，H 末态&lt;21.5 V。</li>
+<li>两组负载分别取 H/V 的 10/8 W、16/14 W，另有 19/18 W 过载组。2.05 A 是损耗和容差筛查用的行为模型限流，实物不是精确 2.05 A。未模拟真实 PD 协商、K0 弹跳、EF 断路延时、开关纹波、EF 热安全区及 1.2 s 接手机瞬态。半导体软启动约需在短时间内消耗与储能同量级的能量，按 21 V、3420 µF 估算约 0.75 J，另有负载损耗。务必先在单板热态启动检查，不得仅凭电流通过判定可用。</li>
+<li><a href="../results/ef.txt">EF 检查</a> 为导出前几何检查，包含焊盘、不同网络铜间距和跨层连接。导出的 Gerber 尚需贴片厂 CAM、焊盘、器件旋转、热通孔和 DFM 审核。焊接排布及三维图只给出主要模块包络，插头、热缩、线束、F2、小阻容和紧固件须试排。</li>
+<li>A4 在 A3 上新增五件罩壳，T07、T08、T09 的 CAD 实体总体积约 258 cm³，若按 1.27 g/cm³ 实心计算约 328 g 随动增量，实际以切片和称重为准。主结构有限元重新计算，罩壳、底舱舌片和急停按压没有做专项强度或热仿真。整机称重包含新增件，翻转组仍限 0.85 kg，总转动组 6 kg。超限须重算。</li>
+<li>未做整机带电、蓝牙在环、寿命、热失效或合规认证。若实际滑环、电源、带闸电机、温升或充电达不到边界，暂停带载并修订设计。实物签验逐项用 <a href="首件检验.csv">首件检验表</a>。</li>
+</ul></main></html>

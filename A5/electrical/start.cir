@@ -1,0 +1,24 @@
+A5 H and local F2 DC transient
+Vin raw 0 20
+Vh ch 0 1
+
+Bef raw out I=min(2.05,max(0,(min(v(raw),time*296)-v(out))/.21))
+Ce out 0 1u ic=0
+Bh out h I=v(ch)*(v(out)-v(h))/0.1
+Rfuse h v .035
+Rh h a .045
+Rv v b .08
+Ch a 0 3036.0u ic=0
+Cv b 0 384.0u ic=0
+Bdeck h 0 I=5*v(h)/max(8,v(h))^2
+Busb v 0 I=0.3*v(v)/max(12,v(v))^2
+.options method=gear
+.tran 8u 115m uic
+.measure tran imax max par('-i(Vin)')
+.measure tran iss find par('-i(Vin)') at=11m
+.measure tran hmin min v(h) from=11m to=115m
+.measure tran vmin min v(v) from=11m to=115m
+.measure tran vpre find v(v) at=11m
+.measure tran vend find v(v) at=115m
+.measure tran hend find v(h) at=115m
+.end

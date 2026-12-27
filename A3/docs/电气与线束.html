@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A3 · 电气与线束</title><style>body{margin:0;background:#f1f5f4;color:#1c323a;font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif}main{margin:16px auto 45px;max-width:920px;padding:clamp(18px,4vw,50px);background:white;border-top:5px solid #17806a}nav{background:#112f38;padding:14px 4%;display:flex;flex-wrap:wrap;gap:20px}nav a{color:#e6f7f3;font-size:14px;text-decoration:none}img{width:100%;height:auto;max-width:870px;display:block;margin:0 auto}h1{line-height:1.35;margin-top:0}h2{border-top:1px solid #c9dbd5;padding-top:20px;margin-top:40px;color:#066d5b;line-height:1.4}li{margin:.6em 0}a{color:#006c5d;text-underline-offset:4px}strong{color:#9b3b0e}table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}th{background:#19424b;color:white}td,th{padding:10px;border:1px solid #d8e1df;vertical-align:top;text-align:left;min-width:85px}pre{overflow:auto;padding:12px;font-size:13px;background:#eef2f4}@media print{nav{display:none}main{border:none;margin:0;padding:0}body{font-size:10pt}img{max-width:126mm}h2,h1{break-after:avoid}li,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><nav><a href="../index.html">A3　首页</a><a href="../docs/采购说明.html">先读采购条件</a><a href="../release/buy.html">询价</a><a href="../release/图纸.html">平板图</a><a href="../release/review.html">三维</a><a href="../docs/在家组装.html">图解组装</a><a href="../docs/电气与线束.html">接线</a><a href="../docs/验证报告.html">验证</a></nav><main><h1>A3-DIY　低压台架电气装配</h1>
+<p>仅限具备电机及低压配电测试能力的工程人员操作。使用成品隔离适配器，不拆接市电。不得在有人可接触运动部件、无防坠装置或连接真机时进行首次带电试验。电容断电后会保持电压，所有电源断开并用表确认母线均低于 1 V 后才拆接。</p>
+<p>本版采用评估板、直插器件、绝缘转接板和点到点线束。按 electrical/E01.svg 至 E04.svg 的同名网络、nets.csv 和 pins.csv 接线，三者由 net.py 生成。符号内是功能名，BU1、BU2、U3、U4 和光耦使用器件脚号。NC 为悬空，S0 标为 NC1/NC2 的是两组常闭触点。G、GH、GV 分属固定、转台和夹具回路，仅经指定滑环触点相连。机架、轴承、 USB 屏蔽和仪器地不得代替回线。禁止在同一开发板上同时外供 5 V 和接 USB 供电。</p>
+<h2>固定控制箱</h2>
+<ol>
+<li>选用通风绝缘台架箱，建议内净空至少 300×220×100，盖板装 S0、S1，20 V 段与信号分线槽。PS 经 J0 到 PD，核对 <a href="https://learn.adafruit.com/adafruit-husb238-usb-type-c-power-delivery-breakout/pinouts">Adafruit 5807 跳线表</a>。切断默认 5 V 和 1 A 选择，所有电压及电流选择开路，向适配器请求最高 20 V、3 A。只接该适配器一个负载。I²C 3.3 V 上拉，地址 0x08。降档可能仍有电压，不能凭灯亮判定。</li>
+<li>EF 仅用 <a href="https://www.ti.com/lit/pdf/SLVUBQ5">TPS2663-166EVM 手册表 4</a>的 CH1。T1 输入，T2 输出，J3 闭合选内部欠压，J4 只短 5–6 选 2 A，J5 开路锁断，J6 闭合关闭额外功率限制，J1/J2 保持出厂配置，不接 ESP32。CH2 空置。核对板号和丝印。其保护阈值不等于固件门限，也不保证瞬时电流始终 ≤2 A。EF 前 F1，转台进 V 前 F2。过流后查因，勿反复复位。</li>
+<li>BU1 和 BU2 均采用 <a href="https://files.trcelectronics.com/datasheets/K78-2000R3.pdf">金升阳 K7805-2000R3</a> 立式 8–36 V 版本。1 输入，2 本地地，3 为 5 V 输出。CI1、CI2 为 22 µF/50 V 陶瓷，CO1、CO2 为 22 µF/10 V 陶瓷。靠近各自模块，核对直流偏压下的有效容量。U1 先由 BU1 启动。GPIO34/35/36 分别监测 IN、H20 和 V20 经 82k/10k 分压。用 19、20、21 V 三点校验各 ADC 和回路压降，未达到 ±0.15 V 则标定后重编。远端正线以 G 为参考，不能代替远端差分测量。GPIO33 低表示 S0 第二组导通。HUSB238 寄存器 0x00 高半字节 6、低半字节 A–F，输入读数 18.5–21.6 V 连续至少 1 秒才接收 S1 新按下边沿。<a href="https://github.com/adafruit/Adafruit_HUSB238/blob/main/Adafruit_HUSB238.h">寄存器枚举</a>。</li>
+<li>K1 串 R0 对两级储能预充，K2 旁路。C1/C2/C4 为 H 端，C3/C5/C6 为 V 端，各三只并联。预充满 1.2 秒且两级均达 17.8–21.6 V、各距 IN 小于 1.2 V 时闭合 K2。2.5 秒未满足则退出。K3/K4 由 U1 GPIO27 通过 Q3 控制，须等旁路建立后才允许动作。K1 在运行期间也保持吸合。两组储能 20 V 时合计约 2.64 J，R0 安装在散热板上并与塑料隔开。关机后 RB1/RB2 仅作慢泄放，禁止短路放电。</li>
+<li>S0 第一组串 K1/K2 线圈正端，第二组串 K3/K4/K5 正端。按下会硬切继电器线圈，解除后还需 S1 和转台 ARM 重新操作。不是通过安全认证的安全继电器系统，触点粘连、单点短路、软件冻结仍须单独评估。首件另设上游拔断点和独立机械托挡。</li>
+</ol>
+<h2>转台与夹具</h2>
+<table>
+<thead>
+<tr>
+<th>触点</th>
+<th>H 固定端 → 转台</th>
+<th>V 转台 → 夹具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>BUS → H20</td>
+<td>VFEED → V20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>G → GH</td>
+<td>GH → GV</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SAFE2 → HC</td>
+<td>HC → VC</td>
+</tr>
+<tr>
+<td>4</td>
+<td>COILRET → HRET</td>
+<td>HRET → VRET</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HSENSE ← H20</td>
+<td>VSX ← V20</td>
+</tr>
+<tr>
+<td>6</td>
+<td>VSENSE ← VSX</td>
+<td>两端单独绝缘</td>
+</tr>
+</tbody>
+</table>
+<p>上表是功能编号，不指定线色。每只滑环两端逐根导通、绝缘和旋转测量后贴号，记录实物线色。5、6 中的采样线不参与均流。滑环原引线按厂规，延长段动力 20 AWG 多股铜线、线圈和电机 22 AWG、信号 26 AWG。主干和回流成对绞合，远端采样单独走线，I²C 留在固定箱内 ≤150 mm。固定箱至底座先备 0.6 m，臂上至 V 留 0.35 m，夹内 0.15 m，按实物裁切，压接或绝缘焊接，禁止面包板承载动力。每次跨转轴必须走滑环。两只 MINI 保险座、绝缘端子、带锁线夹、热缩管、扎带、通风盖和套管由线束厂配作。</p>
+<ul>
+<li>转台 P03 板上控制组件 上限 135×76×50，K3、BU2、U2、U3、U4、K5、驱动板、F2 和 H 储能分层。建议主功率层置于下方，控制层天线朝外，远离金属和电机，DRV 散热面无遮挡。U3 下方留空。T01 背部电源模块、V 储能及 K4 合计占位 58×44×76，先用样件排布，扎带固定绝缘托板，做好端子防短路和插拔空间检查。电解实际直径、高度、线束折弯与安装孔必须复核，超界时先改板位再加工。</li>
+<li>U2 的 GPIO25/26/27 对应水平 STEP/DIR/低有效 EN，GPIO18/19/23 对应俯仰。GPIO32 接保持式 ARM，33 接瞬时 PAIR，21 低有效电源存在，22 请求松闸，16 心跳。RU4/RU5 为 EN 上拉，RD1/RD2 为 STEP 下拉，RESET 与 SLEEP 接 H33。用示波器核对上电、掉电、复位时无误脉冲。驱动不得带电拔插。</li>
+<li><a href="https://www.ti.com/lit/ds/symlink/drv8825.pdf">DRV8825</a> 国产载板 H 的 M0/M1/M2 为低低高，V 也为低低高。两轴均 200×16×3＝9600 脉冲/圈，目标 300 Hz。先无电核对 STEP、DIR、使能、模式脚、VMOT 和每相电流采样电阻。按芯片 I_FS＝VREF/(5×R_SENSE)，仅两只采样电阻均为 0.100 Ω 且电位器测试点直连芯片 VREF 时 I_FS＝2×VREF，初调 H 0.40 V、V 0.60 V，电子表验证。带载升流前确认散热和波形，本版 V 台架试验上限建议 0.70 V，达不到力矩则改驱动或减速，不超调。两电机用表识别两相，各接 A1/A2 及 B1/B2。BK 是单独的失电制动器，按厂家极性接 BR 与 GH，不能按线色猜测或与电机线混插。反向时断电后调换同一相两端，再核对方向。</li>
+<li>U3 换用 <a href="https://www.mornsun.cn/public/uploads/pdf/URB_YMD-10WR3.pdf?t=20261102">金升阳 URB2424YMD-10WR3</a> 标准卧式无散热片单路版。按该封装的引脚表核对实物，1 输入地 GH，2 输入正 RUN，3 输出正 V24，4 无脚，5 输出地与 GH 共地，6 Ctrl 开路。CI3 100 µF/50 V、CO3 10 µF/50 V。带散热片或端子版本引脚不同，禁用。装板前独立限流实测极性及负载电压。OK2 与 18 V 稳压管只判断电压存在，不测闸片位置。K5 常开触点给 24 V 抱闸线圈供电，DB 反并联。U4 的第 1 路 Q 输出通过 Q5 和 Q4 串联控制 K5，心跳每 20 ms 一次，RC 220k/1µF，实测断脉冲后释放时间，建议验收 50–180 ms。不可仅凭理论 RC 认定停止时间。U4 第 2 路输入接地。</li>
+<li>V 使能后先建流 100 ms，松闸后再等 250 ms，随后 350 ms 加速。松手后不再输出步进，先切松闸请求、保持电机 250 ms 再撤使能。断电时靠失电抱闸，实测是否有滑落，不能以软件延时替代实测。H 先等待 20 ms 再加速。单轴运动，切换时松开并等待至少 0.5 s。</li>
+<li>手机侧 DFR0884 只用一个 USB-A 口，通过 W1 接 USB-C，另一个口加盲塞。属于普通 5 V 供电，未做手机侧 PD 或自制 Type-C 源端。先验证空载、热插拔、过流、线降及高温下手机净电量。若持续录像仍掉电，则此配置不得验收。20 V 与手机端必须物理隔离布线，不能直接送入手机。</li>
+</ul></main></html>

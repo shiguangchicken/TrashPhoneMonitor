@@ -1,0 +1,41 @@
+位号,数量,制造商及订货型号,用途,采购状态与核对点,资料或订货入口
+PS,1,Anker 715 A2663,65W 单口PD,当地插脚与认证另核 实测20V固定档3A以上,https://www.anker.com/products/a2663
+J0,1,StarTech USB2CC1MNC,C-C 60W 1m,查终端地区库存,https://www.startech.com/en-eu/products/usb2cc1mnc
+PD,1,Adafruit 5807,HUSB238,切开电压和电流默认跳线并实测 20V 3A,https://www.adafruit.com/product/5807
+EF,1,Texas Instruments TPS2663-166EVM,电子保险及反灌保护,用CH1 2A档 下单前确认供货与板版次,https://www.ti.com/tool/TPS2663-166EVM
+U1 U2,2,Espressif ESP32-DevKitC-32E,4MB 经典蓝牙,底座和头部固件不同,https://www.digikey.com/en/products/detail/espressif-systems/ESP32-DEVKITC-32E/12091810
+BU1 BU2,2,Pololu 2858 D24V22F5,降压5V,实测空载和峰值 不可替换为升压板,https://www.pololu.com/product/2858
+DRVH DRVV,2,Pololu 2133,DRV8825,优先采购2块台架验证 经销页示有货 原厂页可缺货登记 确认采样电阻及焊排针,https://exp-tech.de/en/products/drv8825-stepper-motor-driver-carrier-high-current
+MH,1,StepperOnline 17HS15-1504S1,水平电机,核实31方孔距和D轴平面 仅购一台,https://www.omc-stepperonline.com/download/17HS15-1504S1.pdf
+MV,1,StepperOnline 17HS19-2004D-B070,直接驱动含常闭抱闸,优先采购1台做力矩台架 中国仓页面示有货 实测后再加工,https://www.omc-stepperonline.com/nema-17-stepper-motor-0-52nm-73-64oz-in-with-24v-3-7w-electromagnetic-brake-17hs19-2004d-b070
+U3,1,TRACO POWER THR 10-2415WI,24V抱闸电源,只用标准单路版 5脚负输出 6脚Trim,https://www.tracopower.com/sites/default/files/products/datasheets/thr10wi_datasheet.pdf
+H V,2,Senring M220-0605,无凸缘六路5A滑环,优先询样 厂商目录型号 先索样件尺寸图及安装批复 不可选A法兰版,https://www.senring.com/capsule-slip-ring/m220.html
+BRG,3,SKF 61806-2RS1,30×42×7密封轴承,H两只V一只 先实测游隙和阻力,https://www.skf.com/uk/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61806-2RS1
+BU3,1,DFRobot DFR0884,手机5V供电,USB-A 只用单口 禁用第二口 先验证手机净充电,https://www.dfrobot.com/product-2375.html
+W1,1,StarTech R2ACR-30C-USB-CABLE,30cm A转弯头C,实测出口方向和头部尺寸再定P18 P19,https://media.startech.com/cms/pdfs/r2acr-30c-usb-cable_datasheet.pdf
+S0,1,Schneider Electric XB5AS8444,转动复位急停2NC,安装在固定控制箱 复位不得自行启动,https://www.se.com/us/en/product/XB5AS8444/
+S1 S3,2,Omron B3F-1000,START和PAIR,瞬时常开 防误触,https://components.omron.com/
+S2,1,NKK M2011SS1W01,ARM保持开关,常开接地有效 确认实际开关脚位,https://www.nkkswitches.com/
+K1 K2 K3 K4 K5,5,Omron G5LE-1 DC5,5V线圈转换型继电器,只用COM NO 实测浪涌与释放时间,https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf
+Q1-Q5,5,AOS AO3400A,SOT23 N沟,配转接片 1G 2S 3D 按实物核对,https://www.aosmd.com/
+D1-D5 DB,6,Vishay 1N4007-E3/54,线圈续流二极管,阴极带环 DB跨抱闸线圈 量测释放延迟,https://www.vishay.com/
+DZ,1,Vishay 1N4746A-E3/54,18V稳压管,反向串入24V检测 不能当精密窗口,https://www.vishay.com/
+OK1 OK2,2,Lite-On LTV-817-C,光耦DIP4,方向按1脚圆点,https://www.liteon.com/
+U4,1,Texas Instruments CD74HC123E,看门狗DIP16,单稳脉冲 实测宽度,https://www.ti.com/lit/ds/symlink/cd74hc123.pdf
+C1 C2 C3 C4 C5 C6,6,Panasonic EEU-FR1V222L,2200uF 35V,极性件 检查尺寸及ESR,https://industrial.panasonic.com/
+CMH CMV,2,Panasonic EEU-FR1H101,100uF 50V,贴近驱动器VMOT,https://industrial.panasonic.com/
+CA1 CA2 CA3 CD,4,KEMET C315C104M5U5TA,0.1uF 50V,ADC滤波及IC去耦,https://www.kemet.com/
+CW,1,WIMA MKS2 1uF 63V 5%,单稳定时电容,薄膜间距5mm,https://www.wima.de/
+R0,1,ARCOL HS50 15R J,15欧50W,固定到铝散热板 按脉冲能量校核,https://www.arcolresistors.com/
+F1,1,Littelfuse 0297003.WXNV,3A MINI 32V,配同系列保险座,https://www.littelfuse.com/
+F2,1,Littelfuse 0297002.WXNV,2A MINI 32V,配同系列保险座,https://www.littelfuse.com/
+RH1 RH2 RH3,3,82k 0.1% 0.25W金属膜,ADC上臂,按阻值公差采购,
+RL1 RL2 RL3,3,10k 0.1% 0.25W金属膜,ADC下臂,按阻值公差采购,
+RG1-RG5,5,100R 1% 0.25W金属膜,栅极串阻,标准件,
+RP1-RP5 RD1-RD3,8,47k 1% 0.25W金属膜,下拉,标准件,
+RU1-RU5 RB1 RB2,7,10k 1% 0.25W金属膜,上拉及泄放,标准件,
+RI1 RI2,2,4.7k 1% 0.25W金属膜,I2C上拉,合并板载上拉核算,
+RO1,1,820R 1% 0.25W金属膜,固定箱急停状态,标准件,
+RO2,1,1k 1% 0.25W金属膜,抱闸电源检测,标准件,
+RW,1,220k 1% 0.25W金属膜,单稳定时,标准件,
+KIT,1套,详见装配文件,线材保护管保险座转接板紧固及夹垫,按线长和外壳现场配作,

@@ -1,0 +1,68 @@
+com.android.permissioncontroller:id/permission_allow_foreground_only_button
+com.android.permissioncontroller:id/permission_allow_button
+Sat Dec 26 20:35:39 CST 2026
+total 612
+-rw-rw---- 1 u0_a209 ext_data_rw 300531 2026-12-26 20:35 clip-1798288529057.journal
+-rw-rw---- 1 u0_a209 ext_data_rw 305663 2026-12-26 20:35 clip-1798288529057.part
+Sat Dec 26 20:35:41 CST 2026
+total 612
+-rw-rw---- 1 u0_a209 ext_data_rw 300531 2026-12-26 20:35 clip-1798288529057.journal
+-rw-rw---- 1 u0_a209 ext_data_rw 305663 2026-12-26 20:35 clip-1798288529057.part
+Sat Dec 26 20:35:50 CST 2026
+total 756
+-rw-rw---- 1 u0_a209 ext_data_rw 297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 218793 2026-12-26 20:35 clip-1798288544128.journal
+-rw-rw---- 1 u0_a209 ext_data_rw 229702 2026-12-26 20:35 clip-1798288544128.part
+云台遥控 A2 [53,116][1027,257] 
+127.0.0.1 [53,257][1027,381] 
+连接 / 断开 [53,505][1027,631] 
+录像中 · 无云台 · 100%  [53,631][1027,731] 
+左 [53,1739][296,1902] 
+上 [296,1739][539,1902] 
+下 [539,1739][783,1902] 
+右 [783,1739][1027,1902] 
+按住连续转动，松开停止。翻过半圈后可手动旋转画面。 [53,1902][1027,1997] 
+开始 / 恢复相机端录像 [53,1997][1027,2123] 
+暂停相机端录像 [53,2123][1027,2249] 
+画面旋转 180° [53,2249][1027,2375] 
+RequestedLayerState{SurfaceView[cn.tpm.a2.viewer/cn.tpm.Main]#198 parentId=197 relativeParentId=194 z=-2}
+RequestedLayerState{Background for SurfaceView[cn.tpm.a2.viewer/cn.tpm.Main]#200 parentId=198 relativeParentId=194 z=-2147483648}
+RequestedLayerState{SurfaceView[cn.tpm.a2.viewer/cn.tpm.Main](BLAST)#199 parentId=198}
+Sat Dec 26 20:37:11 CST 2026
+total 2520
+-rw-rw---- 1 u0_a209 ext_data_rw  297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 1245465 2026-12-26 20:36 clip-1798288544128.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw  491174 2026-12-26 20:37 clip-1798288605770.journal
+-rw-rw---- 1 u0_a209 ext_data_rw  497663 2026-12-26 20:37 clip-1798288605770.part
+mWakefulness=Asleep
+['录像中 · 无云台 · 100% ']
+ID: 26487063314622, size: 1280x720
+	ID: 26487063314620, size: 1280x720
+['录像已暂停 · 无云台 · 100% ']
+Sat Dec 26 20:37:26 CST 2026
+total 2212
+-rw-rw---- 1 u0_a209 ext_data_rw  297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 1245465 2026-12-26 20:36 clip-1798288544128.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw  688747 2026-12-26 20:37 clip-1798288605770.mp4
+['录像中 · 无云台 · 100% ']
+Sat Dec 26 20:37:32 CST 2026
+total 2416
+-rw-rw---- 1 u0_a209 ext_data_rw  297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 1245465 2026-12-26 20:36 clip-1798288544128.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw  688747 2026-12-26 20:37 clip-1798288605770.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw   90798 2026-12-26 20:37 clip-1798288648111.journal
+-rw-rw---- 1 u0_a209 ext_data_rw   99239 2026-12-26 20:37 clip-1798288648111.part
+['录像已暂停 · 无云台 · 100% ']
+Sat Dec 26 20:37:38 CST 2026
+total 2320
+-rw-rw---- 1 u0_a209 ext_data_rw  297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 1245465 2026-12-26 20:36 clip-1798288544128.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw  688747 2026-12-26 20:37 clip-1798288605770.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw   99367 2026-12-26 20:37 clip-1798288648111.mp4
+Warning: Activity not started, its current task has been brought to the front
+Sat Dec 26 20:37:45 CST 2026
+total 2320
+-rw-rw---- 1 u0_a209 ext_data_rw  297687 2026-12-26 20:35 clip-1798288529057.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw 1245465 2026-12-26 20:36 clip-1798288544128.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw  688747 2026-12-26 20:37 clip-1798288605770.mp4
+-rw-rw---- 1 u0_a209 ext_data_rw   99367 2026-12-26 20:37 clip-1798288648111.mp4

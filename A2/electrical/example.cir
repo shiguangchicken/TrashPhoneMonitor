@@ -1,0 +1,21 @@
+A2-E1 post-contract DC bus transient
+Vsrc in 0 20
+Bline in h I=v(ctlh)*min(2,max(0,(v(in)-v(h))/(0.12+0.05)))
+Vh ctlh 0 PULSE(1 0 30m 0.1u 0.1u 2m 200m)
+Vv ctlv 0 1
+Bcontact h v I=v(ctlv)*(v(h)-v(v))/0.05
+Rh h hc 0.017
+Rv v vc 0.017
+Ch hc 0 5280.0u ic=20
+Cv vc 0 5280.0u ic=20
+Bdeck h 0 I=16*v(h)/(max(v(h),12)^2)
+Bphone v 0 I=17.65*v(v)/(max(v(v),12)^2)
+.options method=gear
+.tran 5u 140m uic
+.measure tran current find par('-i(Vsrc)') at=29m
+.measure tran vh find v(h) at=29m
+.measure tran vv find v(v) at=29m
+.measure tran vhmin min v(h) from=29m to=140m
+.measure tran vvmin min v(v) from=29m to=140m
+.measure tran endv find v(v) at=140m
+.end

@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A4 · 电气与线束</title><style>body{margin:0;background:#f1f5f4;color:#1c323a;font:16px/1.85 system-ui,"Noto Sans CJK SC",sans-serif}main{margin:16px auto 45px;max-width:920px;padding:clamp(18px,4vw,50px);background:white;border-top:5px solid #17806a}nav{background:#112f38;padding:14px 4%;display:flex;flex-wrap:wrap;gap:20px}nav a{color:#e6f7f3;font-size:14px;text-decoration:none}img{width:100%;height:auto;max-width:870px;display:block;margin:0 auto}h1{line-height:1.35;margin-top:0}h2{border-top:1px solid #c9dbd5;padding-top:20px;margin-top:40px;color:#066d5b;line-height:1.4}li{margin:.6em 0}a{color:#006c5d;text-underline-offset:4px}strong{color:#9b3b0e}table{border-collapse:collapse;font-size:15px;display:block;overflow:auto}th{background:#19424b;color:white}td,th{padding:10px;border:1px solid #d8e1df;vertical-align:top;text-align:left;min-width:85px}pre{overflow:auto;padding:12px;font-size:13px;background:#eef2f4}@media print{nav{display:none}main{border:none;margin:0;padding:0}body{font-size:10pt}img{max-width:126mm}h2,h1{break-after:avoid}li,tr{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style><nav><a href="../index.html">A4　首页</a><a href="../docs/采购说明.html">先读采购条件</a><a href="../release/buy.html">询价</a><a href="../release/图纸.html">平板图</a><a href="../release/review.html">三维</a><a href="../docs/在家组装.html">图解组装</a><a href="../docs/电气与线束.html">接线</a><a href="../docs/验证报告.html">验证</a></nav><main><h1>A4 一体式电气装配卡</h1>
+<p><img alt="A4 总图" src="../electrical/E00.svg" /></p>
+<p>整机对外只有前面板一个 USB-C 受电口。手机弯头是内置输出线。开发板 Micro-USB 仅开盖、断开外供后烧录使用。无外接控制箱。U2 是唯一的 ESP32。保留原名称 TPM-A2 以兼容现有控制端。</p>
+<p>先看 <a href="../electrical/E01.svg">E01</a>、<a href="../electrical/E02.svg">E02</a>、<a href="../electrical/E03.svg">E03</a>，再按 <a href="../electrical/pins.csv">pins.csv</a> 逐脚和 <a href="../electrical/nets.csv">nets.csv</a> 同名网络接线。功能标号以模块丝印和原厂手册为准，光耦、U4、BU2 直接给出引脚号。NC 单独绝缘，不能连在一起。图中 G、GH、GV 是三个区域的回线，仅由指定触点连接。全机在成品隔离适配器低压侧作业，不开市电侧。首件需具备低压电机和测量经验。</p>
+<h2>A　固定操作舱 T05</h2>
+<ol>
+<li>采用原装 65 W PD，确认该口独占时有固定 20 V ≥3 A 档，3 A C-C 线。PD 用固定 20 V 的 <a href="https://www.wch.cn/products/CH224.html">CH224K</a> 成品板。先用 PD 测试仪核实际合同和带载输出。芯片名称不能保证具体板支持哪档电流，禁用虚假 E-Marker 和超额请求。A4 没有实时读取合同电流，不能用只看 20 V 的办法验充电器。试验通过后固定电源、线和取电板组合。</li>
+<li>RAW 正线尽量短，经 F1 到 IN。K0 用 DC24 线圈，经 S0 第一常闭供电，常开触点接入 EF。点检 <a href="https://components.omron.com/us-en/sites/components.omron.com.us/files/datasheet_pdf/K100-E1.pdf">K0 数据表</a> 和实物，验证 19 V 冷热态吸合与线圈电压，不通过不得使用。第二常闭把 SAFE 经 H3 给 OK1。常闭触点用表确认，S0 两组互相独立。D0、D4、D5、DB 色环接正端。断电后反并联二极管会延迟释放。</li>
+<li><a href="../electrical/EF/制作与验收.html">EF 子板说明</a>。子板位号单独编号。F1 保护固定侧，EF 对下游限流及故障锁断。按下 S0 不切断充电器到 PD 和 IN 的电压。先拔 USB-C，测量 IN、BUS、V20、V24、H5 均低于 1 V 后再操作。禁止带电插拔驱动或短接放电。</li>
+<li>S2、S3 共用 KEYF，只回 H6，底座不能接 G。S2 的保持闭合为 ARM，S3 是瞬时常开 PAIR。前面板从左到右为 Type-C、ARM、PAIR、急停。没有独立 START，解除急停后供电会恢复，运动仍需重新解锁。底座与转台之间只有 H 滑环。</li>
+<li>H、V 原线先导通贴号再穿管，表中编号不指定厂家颜色。每个区域保留检修余量，主干 20 AWG、线圈电机 22 AWG、信号 26 AWG。底板到定轴预留 0.35 m，转台到 V 沿右臂预留 0.45 m，夹内 0.15 m，再按实物裁剪。正负线配对，端子锁止，管口护套、胶布和线扣卸力。机架不能作回路。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>道</th>
+<th>H 固定侧 a → 转台 b</th>
+<th>V 转台 a → 夹具 b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>PROT → BUS</td>
+<td>VFEED → V20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>G → GH</td>
+<td>GH → GV</td>
+</tr>
+<tr>
+<td>3</td>
+<td>SAFE → OKIN，约 20 V，经 RO1 和光耦</td>
+<td>H5 → COIL5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ARMF → ARMX</td>
+<td>RETK → COILK</td>
+</tr>
+<tr>
+<td>5</td>
+<td>PAIRF → PAIRX</td>
+<td>两端分别包绝缘</td>
+</tr>
+<tr>
+<td>6</td>
+<td>KEYF → GH，按钮回线</td>
+<td>两端分别包绝缘</td>
+</tr>
+</tbody>
+</table>
+<h2>B　转台 T07 内部</h2>
+<ul>
+<li>载板外形 135×76，厚 1.6，中心相对主轴为 X=0、Y=−74。孔距 124×62，板底距 P03 为 8。不得以洞洞板细铜箔承担动力回流。先做绝缘底片和绑带固定，尤其避开下方隔离柱螺钉。实际模块的插座、线头、F2、光耦、保护件、继电器及检修空间必须全部试排。天线端朝板外并按<a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html">乐鑫开发板说明</a>核对供电口、板型和引脚。不可同时外供 5V 和插电脑 USB。</li>
+<li>C1 是转台总储能。两只 CM 紧靠 VMOT，每个驱动各一只，不合用。参考 <a href="https://www.pololu.com/product/2133">DRV8825 载板尖峰警告</a>。BU2 为 K7805-2000R3，1 接 BUS、2 接 GH、3 出 H5，CI2、CO2 就近。U3 为 <a href="https://www.loging-ks.com/Files/Write/Files/200106/db-mod0082_datasheet_mk.pdf">XL6009</a> 升压板，独立限流调至 24.0 V，先测空载、5 W 假负载、启动过冲和回路极性，确认后封调节。禁止在接着 ESP32 和 BK 时调压。不得让电位器可转到损伤 ADC 的电压。</li>
+<li>ADC1 的 34、35 分别读 BUS、V24。各自 100k/10k 分压，100 nF 到 GH。测 19、20、21 以及 23、24、25 V 标定，换算偏差超过 ±0.10 V 则修改 sense() 后重编。驱动逻辑与传感线和电机线分开。GPIO21 为高有效 PERMIT，GPIO16 出心跳，17 控制手机供电，22 请求松闸，32/33 为 ARM/PAIR，低有效。</li>
+<li>两块 <a href="https://www.ti.com/lit/ds/symlink/drv8825.pdf">DRV8825</a> M0、M1 接 GH，M2 接 H33。水平 STEP/DIR/ENn 接 25/26/27，俯仰接 18/19/23。两路 RESET、SLEEP 都接 WD。16 细分、3∶1，共 9600 脉冲/圈，峰值 300 Hz，目标 11.25°/s。仅当采样电阻双 R100 且测点直连参考脚时，峰值电流约为 VREF 的 2 倍。初调 H 0.40 V，V 0.60 V。用表识别电机两相，按 A1/A2、B1/B2 接。测相电流、温升和实际动态力矩。</li>
+<li>OK1 发射极经 RD4 下拉，接 GPIO21 和 <a href="https://www.ti.com/lit/ds/symlink/cd74hc123.pdf">CD74HC123</a> 第 3 脚。16/8 脚为 3.3V/GH。1 脚为低，2 脚收 20 ms 心跳，13 脚 WD 控制驱动唤醒和 Q5。要实测停止心跳后 50～180 ms 拉低，且按急停后不等超时即撤销。Q4 和 Q5 串联控制 K5。心跳不能证明程序所有部分均正常，不能代替急停。K5 常开给 24 V 抱闸供电，断电抱紧。继电器焊死、制动失效、断带和夹座松脱不由这套链路兜底。</li>
+<li>建议布局如下。坐标原点为载板中心，横向 X，纵向向后。位置是占位参考，不是焊孔坐标。剩余小件可在绝缘小板分层固定，板上总高不超过 52，避开四柱和风道。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>器件</th>
+<th>中心 X,Y</th>
+<th>控制包络 mm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U2</td>
+<td>−28,−18</td>
+<td>52×29×20</td>
+</tr>
+<tr>
+<td>U3</td>
+<td>−30,17</td>
+<td>45×23×20</td>
+</tr>
+<tr>
+<td>DRVH / DRVV</td>
+<td>14,20 / 39,20</td>
+<td>各18×24×23</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>43,−19</td>
+<td>23×19×19</td>
+</tr>
+<tr>
+<td>U4</td>
+<td>14,−21</td>
+<td>23×12×12</td>
+</tr>
+<tr>
+<td>BU2</td>
+<td>43,−1</td>
+<td>17×11×20</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>14,−3</td>
+<td>Ø16×30</td>
+</tr>
+</tbody>
+</table>
+<h2>C　夹背 T08</h2>
+<p>F2 在转台 V 入口。V1/V2 送 20 V 级母线，C2 在夹具输入。<a href="https://www.dfrobot.com/product-2375.html">DFR0884</a> 只接一口 USB-A，第二口加塞。用测试线先核实际接头 VBUS、地及 D+/D−，断电后只切 W1 的 VBUS 正线，串 K4 的 COM/NO 并双层绝缘，其余三线保持原连接。不靠线色判断，严禁把 V20 接手机或将 20 V 直接引到 USB 插座。K4 的 5 V 线圈使用 V3/V4 这对独立回路，D4 在本地。Q3 接 GH，不接 G。防止 V1、V3 误插。确认 VBUS 关断、无反灌、开关瞬态、充电电流和热稳态后才可接真机。手机是普通 5 V 充电，净充电能力需实机验证。</p>
+<h2>停机条件</h2>
+<p>任一供电档位、限流、温度、绝缘、许可、转向或制动不合格，先急停、断适配器、独立支撑负载，测电压后排查。急停是原型机两条断开路径，未经安全认证。室内夹桌、有隔离罩有人监护，禁止高空、自动恢复运动或无人长时间运行。</p></main></html>

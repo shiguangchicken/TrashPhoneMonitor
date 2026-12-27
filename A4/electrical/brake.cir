@@ -1,0 +1,12 @@
+24V coil decay with DB after effective contact opening
+Lcoil feed series 0.6 ic=0.20833333333333331
+Rcoil series 0 115.2
+DB 0 feed rec
+.model rec D(Is=5n N=1.7 Rs=.05)
+Vdrive src 0 24
+Vs ctrl 0 pulse(1 0 0.008 1u 1u .2 .4)
+S1 src feed ctrl 0 sw
+.model sw sw(ron=.05 roff=1e9 vt=.5)
+.tran 5u 80m uic
+.measure tran fall when i(Lcoil)=0.020833333333333332 fall=1
+.end

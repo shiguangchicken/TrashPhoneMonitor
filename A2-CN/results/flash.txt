@@ -1,0 +1,10 @@
+esptool.py v4.5.1
+Wrote 0x58310 bytes to file release/images/base-factory-0x0.bin, ready to flash to offset 0x0
+Segment 5: len 0x0e828 load 0x40080000 file_offs 0x00039ab0 [IRAM]
+Checksum: 3c (valid)
+Validation Hash: 24e8ff4ded37403025cf89ed6965b33bda758ff089a60477ed9fc479744e9ef3 (valid)
+esptool.py v4.5.1
+Wrote 0x118320 bytes to file release/images/head-factory-0x0.bin, ready to flash to offset 0x0
+Segment 5: len 0x1a518 load 0x40080000 file_offs 0x000eddd0 [IRAM]
+Checksum: 3e (valid)
+Validation Hash: df9fca0a136d580ad446ae8d4216127d204aae5aa30de3263667581f719472dd (valid)

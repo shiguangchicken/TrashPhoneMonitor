@@ -1,0 +1,8 @@
+PASS pairing: stuck button, fresh edge, deadline, ARM, wrap
+PASS start delay, shorted precharge, contract loss, stuck start
+PASS boot inhibit, late frame, invalid frame, held button, brake order, axis interlock, disconnect, power and ARM
+PASS L pulses=1600394 turns=100.0246 ideal 1ms scheduler
+PASS R pulses=1600394 turns=100.0246 ideal 1ms scheduler
+PASS U pulses=640099 turns=100.0155 ideal 1ms scheduler
+PASS D pulses=640099 turns=100.0155 ideal 1ms scheduler
+PASS 1000 alternating tilt starts and stops

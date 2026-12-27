@@ -1,0 +1,43 @@
+﻿位号,数量,制造商及订货型号,用途,采购状态与核对点,资料或订货入口,淘宝搜索词,淘宝搜索入口
+PS,1,Anker 715 A2663,65W 单口PD,当地插脚与认证另核 实测20V固定档3A以上,https://www.anker.com/products/a2663,安克 A2663 65W 国标 20V,https://s.taobao.com/search?q=%E5%AE%89%E5%85%8B%20A2663%2065W%20%E5%9B%BD%E6%A0%87%2020V
+J0,1,国产 C-C 60W 3A 1m,适配器输入线,满足PD 20V 3A 优先复用现有合格线,,双Type-C 60W 3A 1米,https://s.taobao.com/search?q=%E5%8F%8CType-C%2060W%203A%201%E7%B1%B3
+DRVH DRVV,2,国产 DRV8825 StepStick 双R100,两路步进驱动,必须核丝印芯片和采样电阻 只收R100及16脚匹配版 含散热片 排针 两块同批 拒收A4988,https://www.ti.com/lit/ds/symlink/drv8825.pdf,DRV8825 紫色 R100 32细分 带散热片,https://s.taobao.com/search?q=DRV8825%20%E7%B4%AB%E8%89%B2%20R100%2032%E7%BB%86%E5%88%86%20%E5%B8%A6%E6%95%A3%E7%83%AD%E7%89%87
+MH,1,宇辉 42BYGH47-401A 单出轴 5D,水平轴,先核前轴22±0.5mm和扁位 正面31方 M3 2相4线1.8° 1.5A 先购1台,https://www.sfy188.com/index.php?file=mall&homepage=13989774545a&itemid=2743,温州市宇辉电机 42BYGH47-401A 单出轴 5D,https://s.taobao.com/search?q=%E6%B8%A9%E5%B7%9E%E5%B8%82%E5%AE%87%E8%BE%89%E7%94%B5%E6%9C%BA%2042BYGH47-401A%20%E5%8D%95%E5%87%BA%E8%BD%B4%205D
+MV,1,宇辉 42BYGH47-401A 双出轴 5D,俯仰轴,双出轴 配BK成套询价，前轴和MH相同，含闸总长≤82，见采购说明,https://www.sfy188.com/index.php?file=mall&homepage=13989774545a&itemid=2743,温州市宇辉电机 42BYGH47-401A 双出轴,https://s.taobao.com/search?q=%E6%B8%A9%E5%B7%9E%E5%B8%82%E5%AE%87%E8%BE%89%E7%94%B5%E6%9C%BA%2042BYGH47-401A%20%E5%8F%8C%E5%87%BA%E8%BD%B4
+BK,1,锦昌和 42系列 24V失电制动器 待配轴定号,MV后轴制动,与MV成套，24V≤5W，≥0.50Nm。总响应要求见验收表。尾码未锁定,https://tao.hooos.com/search?w=%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA+%E5%A4%B1%E7%94%B5%E5%88%B9%E8%BD%A6,Jche锦昌和电气 42 步进电机 24V 永磁失电制动器,https://s.taobao.com/search?q=Jche%E9%94%A6%E6%98%8C%E5%92%8C%E7%94%B5%E6%B0%94%2042%20%E6%AD%A5%E8%BF%9B%E7%94%B5%E6%9C%BA%2024V%20%E6%B0%B8%E7%A3%81%E5%A4%B1%E7%94%B5%E5%88%B6%E5%8A%A8%E5%99%A8
+H V,2,Senring M220-0605,无凸缘六路5A滑环,优先询样 厂商目录型号 先索样件尺寸图及安装批复 不可选A法兰版,https://www.senring.com/capsule-slip-ring/m220.html,森瑞普 M220-0605 6路5A 无法兰 导电滑环,https://s.taobao.com/search?q=%E6%A3%AE%E7%91%9E%E6%99%AE%20M220-0605%206%E8%B7%AF5A%20%E6%97%A0%E6%B3%95%E5%85%B0%20%E5%AF%BC%E7%94%B5%E6%BB%91%E7%8E%AF
+BU3,1,DFRobot DFR0884,手机5V供电,12–24V 输入，单用一口；先核板尺寸与USB头，实测5V，不作手机PD,https://www.dfrobot.com/product-2375.html,DFRobot DFR0884 5V 3A 降压,https://s.taobao.com/search?q=DFRobot%20DFR0884%205V%203A%20%E9%99%8D%E5%8E%8B
+W1,1,国产 USB-A 转弯头 Type-C 0.3m,手机普通5V供电,带合规识别，短线，截断红色正线前先实测线序，串K4；实测机端电压,,USB A转Type-C 弯头 30cm 充电数据线,https://s.taobao.com/search?q=USB%20A%E8%BD%ACType-C%20%E5%BC%AF%E5%A4%B4%2030cm%20%E5%85%85%E7%94%B5%E6%95%B0%E6%8D%AE%E7%BA%BF
+S0,1,Schneider Electric XB5AS8444,转动复位急停2NC,安装在固定控制箱 复位不得自行启动,https://www.se.com/us/en/product/XB5AS8444/,施耐德 XB5AS8444 急停 2常闭,https://s.taobao.com/search?q=%E6%96%BD%E8%80%90%E5%BE%B7%20XB5AS8444%20%E6%80%A5%E5%81%9C%202%E5%B8%B8%E9%97%AD
+S2,1,国产 MTS-102 两档保持,ARM保持开关,固定面板孔6.6，中脚＋一个端脚，断开为禁用，余脚绝缘,,MTS-102 两档 拨动开关,https://s.taobao.com/search?q=MTS-102%20%E4%B8%A4%E6%A1%A3%20%E6%8B%A8%E5%8A%A8%E5%BC%80%E5%85%B3
+U4,1,Texas Instruments CD74HC123E,看门狗DIP16,单稳脉冲 实测宽度,https://www.ti.com/lit/ds/symlink/cd74hc123.pdf,Texas Instruments CD74HC123E,https://s.taobao.com/search?q=Texas%20Instruments%20CD74HC123E
+CMH CMV,2,Panasonic EEU-FR1H101,100uF 50V,贴近驱动器VMOT,https://industrial.panasonic.com/,Panasonic EEU-FR1H101,https://s.taobao.com/search?q=Panasonic%20EEU-FR1H101
+CW,1,WIMA MKS2 1uF 63V 5%,单稳定时电容,薄膜间距5mm,https://www.wima.de/,WIMA MKS2 1uF 63V 5%,https://s.taobao.com/search?q=WIMA%20MKS2%201uF%2063V%205%25
+F1,1,Littelfuse 0297003.WXNV,3A MINI 32V,配同系列保险座,https://www.littelfuse.com/,Littelfuse 0297003.WXNV,https://s.taobao.com/search?q=Littelfuse%200297003.WXNV
+F2,1,Littelfuse 0297002.WXNV,2A MINI 32V,配同系列保险座,https://www.littelfuse.com/,Littelfuse 0297002.WXNV,https://s.taobao.com/search?q=Littelfuse%200297002.WXNV
+RW,1,220k 1% 0.25W金属膜,单稳定时,标准件,,220k 1% 0.25W金属膜,https://s.taobao.com/search?q=220k%201%25%200.25W%E9%87%91%E5%B1%9E%E8%86%9C
+PD,1,CH224K Type-C PD 20V 固定诱骗板,唯一外部电源输入,单母座焊盘输出、额定3A以上，无显示，板限30×34×15，先问尺寸图与负载实测,https://www.wch.cn/products/CH224.html,CH224K Type-C PD 20V 固定诱骗板,https://s.taobao.com/search?q=CH224K%20Type-C%20PD%2020V%20%E5%9B%BA%E5%AE%9A%E8%AF%B1%E9%AA%97%E6%9D%BF
+EF,1,A4-EF 含料 PCBA 小批量贴片,输入保护,单独的36×24小板，含TPS26601PWPR及7个阻容，子件明细见EF/BOM-CPL.csv。整板计价。,https://www.ti.com/lit/ds/symlink/tps2660.pdf,PCB打样 SMT贴片 代焊 小批量,https://s.taobao.com/search?q=PCB%E6%89%93%E6%A0%B7%20SMT%E8%B4%B4%E7%89%87%20%E4%BB%A3%E7%84%8A%20%E5%B0%8F%E6%89%B9%E9%87%8F
+U2,1,乐鑫 ESP32-DevKitC-32E 4MB WROOM-32E,唯一主控,经典蓝牙，38脚。限52×29×20。不要S3/C3/WROVER,https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html,乐鑫 ESP32-DevKitC-32E 4MB WROOM-32E,https://s.taobao.com/search?q=%E4%B9%90%E9%91%AB%20ESP32-DevKitC-32E%204MB%20WROOM-32E
+U3,1,XL6009 直流升压模块 43x21mm,20升24V 抱闸,无数显，输出电容耐压≥35V，先调24.0V后封调节，核连续5W及热稳态,https://www.loging-ks.com/Files/Write/Files/200106/db-mod0082_datasheet_mk.pdf,XL6009 直流升压模块 43x21mm,https://s.taobao.com/search?q=XL6009%20%E7%9B%B4%E6%B5%81%E5%8D%87%E5%8E%8B%E6%A8%A1%E5%9D%97%2043x21mm
+BU2,1,金升阳 K7805-2000R3,转台5V,立式1入2地3出，额定2A,,金升阳 K7805-2000R3,https://s.taobao.com/search?q=%E9%87%91%E5%8D%87%E9%98%B3%20K7805-2000R3
+S3,1,PBS-110 常开复位按钮 7mm,PAIR,先核螺纹和面板7.4孔，体宽≤14,,PBS-110 常开复位按钮 7mm,https://s.taobao.com/search?q=PBS-110%20%E5%B8%B8%E5%BC%80%E5%A4%8D%E4%BD%8D%E6%8C%89%E9%92%AE%207mm
+K0,1,欧姆龙 G5LE-1 DC24,输入隔离继电器,20V驱动24V线圈，须在19V冷热态都能吸合，达不到不装,,欧姆龙 G5LE-1 DC24,https://s.taobao.com/search?q=%E6%AC%A7%E5%A7%86%E9%BE%99%20G5LE-1%20DC24
+K4 K5,2,欧姆龙 G5LE-1 DC5,手机与制动,确认常开触点及封装,,欧姆龙 G5LE-1 DC5,https://s.taobao.com/search?q=%E6%AC%A7%E5%A7%86%E9%BE%99%20G5LE-1%20DC5
+Q3 Q4 Q5,3,AO3400A SOT23,低侧驱动,核GDS，配转接板,,AO3400A SOT23,https://s.taobao.com/search?q=AO3400A%20SOT23
+D0 D4 D5 DB,4,1N4007 DO41,续流,DB会延长抱闸时间，必须实测,,1N4007 DO41,https://s.taobao.com/search?q=1N4007%20DO41
+OK1,1,LTV-817-C DIP4,急停许可,C档，核脚序,,LTV-817-C DIP4,https://s.taobao.com/search?q=LTV-817-C%20DIP4
+C1,1,松下 EEU-FR1V222L 2200uF 35V,转台,低阻电解，核直径16与高度30以内,,松下 EEU-FR1V222L 2200uF 35V,https://s.taobao.com/search?q=%E6%9D%BE%E4%B8%8B%20EEU-FR1V222L%202200uF%2035V
+C2,1,松下 EEU-FR1V221 220uF 35V,夹具,BU3输入就近,,松下 EEU-FR1V221 220uF 35V,https://s.taobao.com/search?q=%E6%9D%BE%E4%B8%8B%20EEU-FR1V221%20220uF%2035V
+CI2,1,22uF 50V X7R,BU2输入,核偏压,,22uF 50V X7R,https://s.taobao.com/search?q=22uF%2050V%20X7R
+CO2,1,22uF 10V X7R,BU2输出,核偏压,,22uF 10V X7R,https://s.taobao.com/search?q=22uF%2010V%20X7R
+CA1 CA2 CK1 CK2 CD,5,100nF 50V X7R 104,滤波去耦,陶瓷,,100nF 50V X7R 104,https://s.taobao.com/search?q=100nF%2050V%20X7R%20104
+RH1 RH2,2,100k 0.1% 1/4W 金属膜,ADC上,两通道校准,,100k 0.1% 1/4W 金属膜,https://s.taobao.com/search?q=100k%200.1%25%201/4W%20%E9%87%91%E5%B1%9E%E8%86%9C
+RL1 RL2,2,10k 0.1% 1/4W 金属膜,ADC下,两通道校准,,10k 0.1% 1/4W 金属膜,https://s.taobao.com/search?q=10k%200.1%25%201/4W%20%E9%87%91%E5%B1%9E%E8%86%9C
+RD4 RU3 RU4,3,10k 1% 1/4W 金属膜,下拉和上拉,低压,,10k 1% 1/4W 金属膜,https://s.taobao.com/search?q=10k%201%25%201/4W%20%E9%87%91%E5%B1%9E%E8%86%9C
+RG3 RG4 RG5,3,100欧 1% 1/4W 金属膜,栅极,低压,,100欧 1% 1/4W 金属膜,https://s.taobao.com/search?q=100%E6%AC%A7%201%25%201/4W%20%E9%87%91%E5%B1%9E%E8%86%9C
+RP3 RP4 RP5 RD1 RD2 RD3,6,47k 1% 1/4W 金属膜,下拉,低压,,47k 1% 1/4W 金属膜,https://s.taobao.com/search?q=47k%201%25%201/4W%20%E9%87%91%E5%B1%9E%E8%86%9C
+RB1,1,2.2k 0.5W 1% 金属膜,固定端泄放,离开外壳,,2.2k 0.5W 1% 金属膜,https://s.taobao.com/search?q=2.2k%200.5W%201%25%20%E9%87%91%E5%B1%9E%E8%86%9C
+RB2 RU1 RU2,3,4.7k 1/4W 1% 金属膜,转台泄放和上拉,低压,,4.7k 1/4W 1% 金属膜,https://s.taobao.com/search?q=4.7k%201/4W%201%25%20%E9%87%91%E5%B1%9E%E8%86%9C
+RA1 RA2,2,470欧 1/4W 1% 金属膜,按键串阻,低压,,470欧 1/4W 1% 金属膜,https://s.taobao.com/search?q=470%E6%AC%A7%201/4W%201%25%20%E9%87%91%E5%B1%9E%E8%86%9C
+RO1,1,3.3k 1/4W 1% 金属膜,光耦,核温升,,3.3k 1/4W 1% 金属膜,https://s.taobao.com/search?q=3.3k%201/4W%201%25%20%E9%87%91%E5%B1%9E%E8%86%9C
