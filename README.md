@@ -17,9 +17,11 @@ done
 bash A5/qa/firmware-test.sh
 ```
 
-### 下一步候选方案（A6，尚未定型）
+### A6 R2 淘宝双舵机支架改装（试配设计）
 
-评估直接改装成品两轴云台，减少加工和装配。可比较 [YT-1200](https://m.media-amazon.com/images/I/91YdhaUtGEL.pdf) 的遥控器按键改装、[微雪 24984](https://www.waveshare.com/wiki/2-Axis_Pan-Tilt_Camera_Module) 的 ESP32 串口控制和 [IQR-PTU2](https://www.iqr-robot.com/zh/products/self-developed/ptu2) 的 RS485 控制。优先核实竖装手机与夹具的负载和重心、插线转角、长期供电、掉线停车以及 A2 蓝牙协议兼容性。是否放宽双轴无限旋转和单口供电要求仍待决定。
+[结构与装配方案](A6/README.md) · [三维交互装配图](A6/bracket/review3d.html) · [二维试配页](A6/bracket/review.html) · [早期遥控器方案](A6/remote.md)
+
+首选 120 mm 圆形款，倒 U 架上加一段角铝，手机竖装、充电口朝上。实孔与持续承载待核，位置舵机只做限角试验。双轴连续旋转仍见 A5。
 
 ## A1 原始说明
 

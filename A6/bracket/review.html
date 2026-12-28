@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A6 · 竖装试配台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f1;color:#173842;font:15px/1.6 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:24px}h1,h2,p{margin:0 0 10px}h1{font-size:27px}h2{font-size:17px}small,p{color:#47636b}b{color:#007462}header,section{margin-bottom:16px}section{background:white;border-radius:16px;padding:20px}article{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}svg{display:block;width:100%;font:13px system-ui;fill:#244a55}label{display:flex;justify-content:space-between;align-items:center;margin:7px 0}input,select,button{border:1px solid #acbfc2;border-radius:6px;padding:6px;background:#f6fafa;color:#113640;font:inherit}input{width:90px}input[type=range]{width:65%;accent-color:#008477}strong{font-size:22px;display:block}aside{background:#eef6f5;padding:10px 14px;border-radius:10px;margin:12px 0}#state{font-weight:bold;color:#925216}button{cursor:pointer}footer{font-size:13px;color:#48676e}@media(max-width:740px){article{display:block}main{padding:12px}section{padding:14px}}
+</style>
+<main>
+<header><b>TPM　/　A6 R2　　圆形二维云台 120 mm</b><h1>倒 U 架顶装 · 手机俯仰试配</h1>
+<p>保留原转盘和 U 架，新增绿色角铝及手机夹。按圆形款图纸，盘面至架顶约 64 mm。轴高暂估 15 mm，顶板内孔距按图读作 14 mm，请以实物复核。</p></header>
+<article>
+<section><h2>侧视　·　镜头朝右</h2>
+<svg viewBox="0 0 430 485" aria-label="绕俯仰轴转动的倒 U 架、角铝、手机夹和手机">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#dae6e5"/></pattern></defs>
+<rect width="430" height="485" fill="url(#grid)"/>
+<g id="scene">
+<rect id="disk" x="-60" width="120" height="18" fill="#263e52" rx="3"/>
+<path id="guard" stroke="#bf6017" stroke-dasharray="4 3"/>
+<rect id="seat" x="-18" width="36" y="10" fill="#566b79"/>
+<rect x="-36" y="-10" width="54" height="20" fill="#b24875" rx="3"/>
+<g id="moving">
+<path id="uarm" fill="#70889a"/>
+<g id="anglePart">
+<path d="M-20 0h50v-50h-3v47h-47Z" fill="#008467"/>
+<circle cx="0" cy="-1.5" r="1.7" fill="#183849"/>
+<g id="clip"><rect x="30" y="-12" width="12" height="24" fill="#57bf9e"/>
+<path d="M22 0H36" stroke="#356255" stroke-width="3"/>
+</g><g id="handset"><rect id="body" x="42" fill="#183849" rx="2"/>
+<rect id="plug" fill="#d78a24" rx="1"/>
+<path id="lens" stroke="#52abc5" stroke-width="3"/></g>
+</g></g>
+<circle r="5" fill="#fff" stroke="#173842" stroke-width="2"/><circle r="1.6"/>
+</g>
+<text x="12" y="346">俯仰轴</text><path d="M12 354H186" stroke="#546e75" stroke-dasharray="5 4"/>
+<text x="14" y="468" fill="#9a4a14">橙色为 USB 弯头，虚线为盘面以上 5 mm</text>
+</svg>
+<label>观察角 <b id="angle"></b><input type="range" id="pos" min="-15" max="15" value="0"></label>
+<p>净空仅指手机和插头对盘面。正角为下俯。拖动查看姿态，结果按整个角域计算。灰色为倒 U 架侧臂，紫色为舵机包络。</p>
+<small>试算假设手机夹背厚 12 mm、夹孔对齐机身中心，插头与机身等厚。下方按无限大平面保守计算。不包括线缆、紧固件、按键、夹爪和侧向碰撞。</small></section>
+<section><h2>试配参数</h2>
+<form id="params">
+<label>无壳机型<select id="phone"><option value="mi">小米 10</option><option value="s">三星 S20 FE</option></select></label>
+<label>充电口<select id="usb"><option value="down">朝下</option><option value="up" selected>朝上</option></select></label>
+<label>顶板左右孔距 mm<input id="pitch" type="number" value="14" min="1" max="200" step="any" required></label>
+<label>盘面至 U 架顶面 mm<input id="top" type="number" value="64" min="20" max="110" step="any" required></label>
+<label>轴心高出盘面 mm<input id="high" type="number" value="15" min="10" max="100" step="any" required></label>
+<label>夹孔距角铝底面 mm<input id="rise" type="number" min="20" max="42" value="40" step="any" required></label>
+<label>弯头伸出 mm<input id="lead" type="number" value="16" min="0" max="50" step="any" required></label>
+<label>俯仰半角 °<input id="limit" type="number" value="15" min="0" max="60" required></label>
+<label>随俯仰总质量 g<input id="mass" type="number" value="350" min="1" max="2000" step="any" required></label>
+<label>重心前偏 mm<input id="front" type="number" value="40" min="0" max="200" step="any" required></label>
+<label>重心高于轴心 mm<input id="up" type="number" value="85" min="0" max="200" step="any" required></label>
+<aside aria-live="polite"><div id="state"></div><div id="result"></div></aside>
+<button type="reset">还原示例</button>
+</form>
+<small>夹孔高度可试算，图纸固定为 40 mm。重心坐标需随装配重新实测，改变支架尺寸不会联动重心。力矩仅计重力，不含惯性、线缆拖力及冲击。</small></section>
+</article>
+<section><h2>P01　·　50 × 50 × 3 mm 等边角铝，截长 50 mm</h2>
+<article><svg viewBox="0 0 400 215" aria-label="角铝两面的标孔图">
+<g transform="translate(96 100) scale(2.8)">
+<rect x="-25" y="-25" width="50" height="50" fill="#d6ede6" stroke="#007462" stroke-width=".4"/>
+<rect x="-25" y="22" width="50" height="3" fill="#008467"/>
+<g fill="white"><circle cx="-7" cy="-5" r="1.7"/><circle cx="7" cy="-5" r="1.7"/></g>
+<g fill="#153844"><circle id="left" cy="-5" r="1.5"/><circle id="right" cy="-5" r="1.5"/></g></g>
+<g transform="translate(304 100) scale(2.8)">
+<rect x="-25" y="-25" width="50" height="50" fill="#d6ede6" stroke="#007462" stroke-width=".4"/>
+<rect x="-25" y="22" width="50" height="3" fill="#008467"/>
+<circle cy="-15" r="3.4" fill="white"/></g>
+<text x="96" y="19" text-anchor="middle">底面 · 前缘在下</text>
+<text x="304" y="19" text-anchor="middle">立面 · 底边在下</text>
+<text x="96" y="196" text-anchor="middle">2 × Ø3.4　孔距 14</text>
+<text x="304" y="196" text-anchor="middle">居中 Ø6.8 通孔</text></svg>
+<div><p>倒 U 架按 56 × 25 mm 试配。角铝底面两孔距后缘 20 mm，各距中线 7 mm。原架标注 Ø3，先确认是通孔还是螺纹孔。</p>
+<p>立面孔心距角铝外底面 40 mm。用 1/4″-20 相机螺钉穿过立面，拧入手机夹背孔，另加防转限位。</p><b>标孔示意，非展开图。只改角铝，先核对 U 架顶板实孔和螺钉空间。</b></div></article></section>
+<footer>TPM A6　/　试配工具　·　无舵机输出　·　不判定整机安全</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), n=id=>Number(el(id).value);
+function attrs(id, obj){for(const [key,value] of Object.entries(obj)) el(id).setAttribute(key,value)}
+// Maximum of x*cos(t)+y*sin(t) for 0 <= t <= a, x,y >= 0.
+function peak(x,y,a){
+ const t=Math.min(a,Math.atan2(y,x));
+ return x*Math.cos(t)+y*Math.sin(t);
+}
+function update(){
+ const valid=el('params').checkValidity() && n('top')-n('high')>=15;
+ el('scene').style.display=valid?'':'none';
+ el('left').style.display=el('right').style.display='none';
+ el('result').textContent='';
+ if(!valid){el('state').textContent='请检查输入，架顶需比轴心高至少 15 mm 才能试算';return}
+ const [h,d]=el('phone').value==='mi'?[162.6,8.96]:[159.8,8.4];
+ const H=n('high'),A=n('top')-H,R=n('rise'),L=n('lead'),m=n('limit'),p=n('pitch'),down=el('usb').value==='down';
+ attrs('pos',{min:-m,max:m});
+ const t=n('pos'),fit=p===14,rad=m*Math.PI/180;
+ if(fit)for(const [id,s] of [['left',-1],['right',1]]){
+   el(id).style.display='';attrs(id,{cx:s*p/2})
+ }
+ el('angle').textContent=t+'°';
+ const x=42+d, y=h/2+(down?L:0)-A-R;
+ const worst=Math.min(rad,Math.atan2(x,y));
+ const gap=H-x*Math.sin(worst)-y*Math.cos(worst);
+ const torque=9.81*n('mass')*peak(n('front'),n('up'),rad)/1e6;
+ const scale=Math.min(2,320/Math.hypot(x,A+R+h/2+L),90/(H+18),186/(Math.abs(Math.sin(t*Math.PI/180))*(A+R+h/2+L)+x));
+ attrs('scene',{transform:'translate(192 354) scale('+scale+')'});
+ attrs('moving',{transform:'rotate('+t+')'});
+ attrs('disk',{y:H});attrs('guard',{d:'M-95 '+(H-5)+'h190'});
+ attrs('seat',{height:H-10});
+ attrs('uarm',{d:'M-12.5 '+(-A)+' V0 A12.5 12.5 0 0 0 12.5 0 V'+(-A)+'Z'});
+ attrs('anglePart',{transform:'translate(0 '+(-A)+')'});
+ for(const id of ['handset','clip'])attrs(id,{transform:'translate(0 '+(-R)+')'});
+ attrs('body',{y:-h/2,width:d,height:h});
+ attrs('plug',{x:42,y:down?h/2:-h/2-L,width:d,height:L});
+ attrs('lens',{d:'M'+x+' '+(down?12-h/2:h/2-21)+'v9'});
+ el('state').textContent=(fit?'孔距与图纸一致':'孔距不符，重标底孔')+(R===40?'':' · 夹孔已调整')+' · '+(gap>=5?'盘面预留达到 5 mm':'盘面预留不足');
+ el('result').innerHTML='<strong>'+gap.toFixed(2)+' mm 最小净空</strong>轴至架顶 '+A.toFixed(1)+' mm，最不利下俯 '+(worst*180/Math.PI).toFixed(1)+'°<strong>'+torque.toFixed(3)+' N·m</strong>俯仰重力矩峰值约 '+(torque/.0980665).toFixed(2)+' kgf·cm';
+}
+el('params').oninput=el('pos').oninput=update;
+el('params').onreset=()=>setTimeout(()=>{el('pos').value=0;update()},0);
+update();
+</script></html>

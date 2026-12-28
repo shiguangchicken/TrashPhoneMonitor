@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A6 R2 · 三维装配查看器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#183146;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1420px;margin:auto;padding:20px 3vw}header,.row,.bar,label{display:flex;align-items:center;gap:8px;justify-content:space-between}
+header{margin-bottom:15px}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:.02em}h2{font-size:16px}small,.hint,footer{color:#526b7c;font-size:12px}
+.tag{display:inline-block;padding:5px 11px;border-radius:7px;background:#18394a;color:#fff;font-size:14px;margin-right:10px;vertical-align:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}
+section,aside{border:1px solid #d5dfe3;background:white;border-radius:15px;overflow:hidden}
+section{display:flex;flex-direction:column}aside{padding:18px;display:grid;align-content:start;gap:12px}
+button,select{font:inherit;color:inherit;background:#fff;border:1px solid #cedbe0;padding:7px 11px;border-radius:8px;cursor:pointer}
+button:hover,select:hover{border-color:#0b857a}button[aria-pressed=true]{background:#dff6f0;color:#006b5d;border-color:#3eaa98}
+button:disabled{opacity:.48;cursor:default}select{max-width:100%}
+.bar{padding:12px;flex-wrap:wrap;border-bottom:1px solid #dae3e6}.group{display:flex;gap:5px}
+#stage{position:relative;flex:1;min-height:500px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#f3f7f9 70%,#ecf1f5)}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#cbd8df .88px,transparent 1px);background-size:22px 22px;opacity:.57}
+canvas,#notes{position:absolute;width:100%;height:100%;inset:0}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#notes{pointer-events:none}
+#badge,.zoom{position:absolute;display:flex;gap:4px;align-items:center;bottom:12px}#badge{left:13px;background:#ffffffdc;padding:4px 8px;border-radius:6px;font-size:12px;color:#4e6476;pointer-events:none}.zoom{right:12px}.zoom button{min-width:34px;padding:5px 8px}
+.hint{padding:10px 14px;border-top:1px solid #dce5e9}output,b{font-variant-numeric:tabular-nums;color:#057468;font-weight:650}
+input{display:block;width:100%;accent-color:#098779;margin:5px 0 0}hr{width:100%;margin:0;border:0;border-top:1px solid #dbe5e9}
+.info{background:#eef6f5;padding:11px 13px;border-radius:9px;color:#315561}.info p{margin-top:5px;font-size:13px}
+#part{flex:1;min-width:0}#gap{font-size:19px}.wide{width:100%}footer{padding:12px 3px}
+@media(max-width:820px){main{padding:10px}.layout{grid-template-columns:1fr;gap:10px}#stage{min-height:clamp(330px,52vh,510px)}h1{font-size:16px}.tag{font-size:12px;margin-right:5px}.bar{padding:8px;gap:4px}button{font-size:13px;padding:7px 8px}aside{padding:14px}header{margin:3px 0 10px}header small{display:none}.hint{font-size:11px}.group{gap:4px}}
+</style>
+<main>
+<header><h1><span class="tag">A6 R2</span>圆形双舵机云台 · 三维装配</h1><small>Ø120 mm　/　15 个实体　/　离线查看</small><button id="reset">全部复位</button></header>
+<div class="layout">
+<section>
+<div class="bar">
+<div class="group"><button data-view="0">轴测</button><button data-view="1">正面</button><button data-view="2">侧面</button><button data-view="3">俯视</button></div>
+<div class="group"><button id="labels" aria-pressed="true">标注</button><button id="hide" aria-pressed="false">隐藏手机</button></div>
+</div>
+<div id="stage"><canvas aria-label="A6 三维装配，拖动旋转，点击零件查看说明"></canvas><svg id="notes"></svg>
+<span id="badge"></span><div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="fit">适屏</button><button id="plus" aria-label="放大">＋</button></div></div>
+<div class="hint">拖动旋转视角，滚轮或双指缩放。点击零件查看详情，双击恢复轴测视角。</div>
+</section>
+<aside>
+<label>相机手机<select id="model"><option value="0">小米 10</option><option value="1">三星 S20 FE</option></select></label>
+<hr>
+<div class="row"><h2>云台姿态</h2><button id="zero">回中</button></div>
+<div><label for="yaw">水平旋转 <output id="yawOut"></output></label><input id="yaw" type="range" min="-45" max="45" value="0"></div>
+<div><label for="tilt">俯仰角 · 正值下俯 <output id="tiltOut"></output></label><input id="tilt" type="range" min="-15" max="15" value="0"></div>
+<div class="info"><div class="row">手机至盘面净空 <b id="gap"></b></div><small>充电口朝上，按当前装配姿态计算。轴高估计 15 mm，未计镜头、线缆和螺钉。</small></div>
+<hr>
+<div><label for="explode">拆分距离 <output id="explodeOut"></output></label><input id="explode" type="range" min="0" max="100" value="0"></div>
+<div class="row"><button id="burst" class="wide">展开零件</button><button id="angle" class="wide">查看角铝</button></div>
+<div class="row"><select id="part" aria-label="选择零件"><option value="-1">整机装配</option></select><button id="solo" aria-pressed="false">单独看</button></div>
+<div class="info"><b id="name"></b><p id="desc"></p></div>
+</aside>
+</div>
+<footer>模型来自 A6 R2 两套 STEP。舵机、夹具和转盘为简化外形，拆分仅示意零件关系。角度滑块不控制实物，净空读数只用于试配。</footer>
+</main>
+<script>
+'use strict';
+const [base,other]=/*MESHES*/;
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const names=['圆形转盘','铜柱 1','铜柱 2','铜柱 3','铜柱 4','水平舵机','俯仰舵机','舵机座','倒 U 架','P01 角铝','手机夹背板','左夹爪','右夹爪','相机手机','USB-C 弯头'];
+names.forEach((name,i)=>$('part').add(new Option(name,i)));
+const post='四个支点按 70 × 70 mm 排布，铜柱固定孔标注 Ø4 mm。';
+const descriptions=['直径 120 mm。示意盘固定于铜柱，上方舵机座绕竖轴转动。',post,post,post,post,
+'壳体位于圆盘下方，输出端带动上方组件水平转动。','绕横轴带动倒 U 架和手机。轴心高出盘面暂估 15 mm。','连接转盘与俯仰舵机，随水平轴转动。',
+'顶板按 56 × 25 mm 建模，原孔 Ø3 mm，内孔距按图读作 14 mm，待实测。',
+'50 × 50 × 3 mm 角铝，截长 50 mm。底面双孔 Ø3.4，孔距 14 mm。立面 Ø6.8，孔心高 40 mm。',
+'夹背厚度假设 12 mm，通过背孔锁在角铝立面，另需防转。','夹持机身左边缘，避开按键和曲面。','夹持机身右边缘，避开按键和曲面。','',
+'朝上安装，伸出量按 16 mm 示意。线缆需在两个轴处分别留余量。'];
+const palette=['51697d','dea955','dea955','dea955','dea955','344b63','bb5268','768ca0','7993a7','10b49e','227879','24a897','24a897','335d91','f0a43c'];
+const offsets=[[0,0,-20],[-8,-8,-42],[-8,8,-42],[8,-8,-42],[8,8,-42],[0,0,-66],[0,0,8],[0,0,-5],[0,0,40],[0,0,78],[0,52,78],[-28,52,78],[28,52,78],[0,118,78],[0,118,105]];
+const rad=Math.PI/180,clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
+const views=[[53,21],[180,0],[90,0],[0,90]];
+let az=53,el=21,zoom=1,solo=false,hide=false,labels=true,frame=0;
+let W,H,ratio,img,pixels,depth,ids,anchors;
+function queue(){if(!frame)frame=requestAnimationFrame(draw)}
+function resize(){
+ const box=canvas.getBoundingClientRect();
+ ratio=Math.min(2,Math.max(1.35,devicePixelRatio),Math.sqrt(2300000/(box.width*box.height)));
+ W=canvas.width=Math.round(box.width*ratio);H=canvas.height=Math.round(box.height*ratio);
+ img=ctx.createImageData(W,H);pixels=new Uint32Array(img.data.buffer);
+ depth=new Float32Array(W*H);ids=new Int8Array(W*H);
+ queue();
+}
+new ResizeObserver(resize).observe($('stage'));
+function pose(i,coords,yaw,t,e){
+ const a=i>=6?yaw:0, b=i>=8?t:0;
+ const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const c=Math.cos(az*rad),s=Math.sin(az*rad),u=Math.cos(el*rad),v=Math.sin(el*rad);
+ const [dx,dy,dz]=offsets[i], out=new Float64Array(coords.length);
+ for(let k=0;k<coords.length;k+=3){
+  const x=coords[k]+e*dx, y=coords[k+1]+e*dy,z=coords[k+2]+e*dz;
+  const forward=y*cb+z*sb,up=z*cb-y*sb;
+  const X=ca*x-sa*forward,Y=sa*x+ca*forward;
+  const toward=s*X-c*Y;
+  out[k]=c*X+s*Y;out[k+1]=v*toward-u*up;out[k+2]=u*toward+v*up;
+ }
+ return out;
+}
+// Orthographic triangle rasterization. The ID buffer also serves as the pick map.
+function raster(i,pts,tris,selected){
+ const rgb=parseInt(palette[i],16),r=rgb>>16,g=(rgb>>8)&255,b=rgb&255;
+ for(let k=0;k<tris.length;k+=3){
+  const a=3*tris[k],j=3*tris[k+1],l=3*tris[k+2];
+  const x=pts[a],y=pts[a+1],z=pts[a+2];
+  const dx=pts[j]-x,dy=pts[j+1]-y,dz=pts[j+2]-z;
+  const ex=pts[l]-x,ey=pts[l+1]-y,ez=pts[l+2]-z;
+  const det=dx*ey-dy*ex;
+  if(det>=-1e-8)continue;
+  const nx=dz*ey-dy*ez,ny=dx*ez-dz*ex,nz=-det,len=Math.hypot(nx,ny,nz);
+  const light=0.65+0.49*Math.max(0,(-.42*nx-.78*ny+.46*nz)/len);
+  const shine=9+38*Math.pow(Math.max(0,(-.24*nx-.46*ny+.855*nz)/len),20);
+  const tone=(value,accent)=>clamp(Math.round((value*light+shine)*(selected ? .67 : 1)+(selected?accent:0)),0,255);
+  const color=0xff000000|(tone(b,0)<<16)|(tone(g,78)<<8)|tone(r,155);
+  const x0=Math.max(0,Math.ceil(x+Math.min(0,dx,ex))),x1=Math.min(W-1,Math.floor(x+Math.max(0,dx,ex)));
+  const y0=Math.max(0,Math.ceil(y+Math.min(0,dy,ey))),y1=Math.min(H-1,Math.floor(y+Math.max(0,dy,ey)));
+  for(let py=y0;py<=y1;py++){
+   let u=((x0-x)*ey-(py-y)*ex)/det,v=((py-y)*dx-(x0-x)*dy)/det;
+   for(let px=x0,q=py*W+x0;px<=x1;px++,q++,u+=ey/det,v-=dy/det){
+    if(u< -1e-7||v< -1e-7||u+v>1.0000001)continue;
+    const d=z+u*dz+v*ez;
+    if(d>depth[q]){depth[q]=d;ids[q]=i;pixels[q]=color}
+   }
+  }
+ }
+}
+function annotate(){
+ const layer=$('notes');layer.replaceChildren();
+ if(!labels||solo)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight,small=w<510;
+ // Bias each callout toward the interior of a visible face of the correct part.
+ const best=Array(15).fill(Infinity),targetPixel=[];
+ const margin=Math.ceil(3*ratio);
+ for(let y=margin;y<H-margin;y+=2)for(let x=margin;x<W-margin;x+=2){
+  const q=y*W+x,i=ids[q];if(i<0)continue;
+  const dx=x-anchors[i][0],dy=y-anchors[i][1];
+  let score=dx*dx+dy*dy;
+  if(score>=best[i])continue;
+  if(ids[q-margin]!==i||ids[q+margin]!==i||ids[q-margin*W]!==i||ids[q+margin*W]!==i)score+=W*W+H*H;
+  if(score<best[i]){best[i]=score;targetPixel[i]=q}
+ }
+ const groups=[[],[]];
+ for(const i of (small?[13,9,8,0]:[14,13,9,8,6,0,5])){
+  const q=targetPixel[i];if(q===undefined)continue;
+  const x=q%W/ratio,y=Math.floor(q/W)/ratio;
+  if(x<8||x>w-8||y<8||y>h-8)continue;
+  const side=([13,6,5].includes(i)?1:0);
+  groups[side].push({i,x,y});
+ }
+ for(let side=0;side<2;side++){
+  const list=groups[side].sort((a,b)=>a.y-b.y);
+  let last=-18;
+  list.forEach(({i,x,y},index)=>{
+   const target=clamp(y,last+34,h-58-(list.length-1-index)*34);
+   last=target;
+   const width=names[i].length*12+16, left=side?w-10-width:10, edge=side?left:left+width;
+   const color=i===9?'#007c71':'#456378';
+   layer.insertAdjacentHTML('beforeend','<path d="M'+x+' '+y+' L'+(edge+(side?-8:8))+' '+target+' H'+edge+'" fill="none" stroke="'+color+'"/><circle cx="'+x+'" cy="'+y+'" r="3.2" stroke="white" fill="'+color+'"/><rect x="'+left+'" y="'+(target-12)+'" width="'+width+'" height="24" rx="6" fill="#fff" stroke="#cbd8df"/><text x="'+(left+width/2)+'" y="'+(target+4)+'" font-size="12" text-anchor="middle" fill="'+color+'">'+names[i]+'</text>');
+  });
+ }
+}
+function draw(){
+ frame=0;if(!W)return;
+ const model=val('model'),pick=val('part'),t=val('tilt')*rad,pan=val('yaw')*rad,e=solo?0:val('explode')/100;
+ const parts=model?base.slice(0,10).concat(other):base;
+ const list=[];anchors=[];
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ for(let i=0;i<parts.length;i++){
+  if(solo?i!==pick:hide&&i>=13)continue;
+  const [coords,tris]=parts[i],pts=pose(i,coords,pan,t,e);
+  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+  for(let k=0;k<pts.length;k+=3){
+   x0=Math.min(x0,pts[k]);x1=Math.max(x1,pts[k]);
+   y0=Math.min(y0,pts[k+1]);y1=Math.max(y1,pts[k+1]);
+  }
+  left=Math.min(x0,left);right=Math.max(x1,right);top=Math.min(y0,top);bottom=Math.max(y1,bottom);
+  anchors[i]=[(x0+x1)/2,(y0+y1)/2];list.push([i,pts,tris]);
+ }
+ const scale=zoom*Math.min(.81*W/(right-left),.83*H/(bottom-top));
+ const ox=W/2-scale*(left+right)/2,oy=.467*H-scale*(top+bottom)/2;
+ pixels.fill(0);depth.fill(-Infinity);ids.fill(-1);
+ for(const [i,pts,tris] of list){
+  anchors[i]=[ox+scale*anchors[i][0],oy+scale*anchors[i][1]];
+  for(let k=0;k<pts.length;k+=3){
+   pts[k]=ox+scale*pts[k];pts[k+1]=oy+scale*pts[k+1];pts[k+2]*=scale;
+  }
+  raster(i,pts,tris,!solo&&i===pick);
+ }
+ for(let q=W;q<pixels.length-W;q++){
+  if(ids[q]===-1)continue;
+  if(ids[q-1]!==ids[q]||ids[q-W]!==ids[q]||depth[q]-depth[q+1]>4*scale||depth[q]-depth[q+W]>4*scale){
+   const p=pixels[q];pixels[q]=0xff000000|((p&0xfefefe)>>>1)+((p&0xfcfcfc)>>>2);
+  }
+ }
+ ctx.putImageData(img,0,0);annotate();
+ for(const key of ['yaw','tilt','explode'])$(key+'Out').textContent=val(key)+(key==='explode'?'%':'°');
+ const h=model?159.8:162.6,d=model?8.4:8.96;
+ $('gap').textContent=(15+(89-h/2)*Math.cos(t)-(42+(t>=0?d:0))*Math.sin(t)).toFixed(2)+' mm';
+ $('badge').textContent=(solo?'单件':e?'拆分':hide?'支架':'装配')+' · '+Math.round(zoom*100)+'%';
+ $('name').textContent=pick<0?'A6 R2 · 装配说明':names[pick];
+ $('desc').textContent=pick<0?'绿色角铝连接倒 U 架与手机夹。选择零件可高亮显示，展开后可查看各层连接关系。':pick===13?(model?'三星 S20 FE · 74.5 × 159.8 × 8.4 mm':'小米 10 · 74.8 × 162.6 × 8.96 mm')+'，无壳外形块。':descriptions[pick];
+ for(const [key,state] of [['solo',solo],['hide',hide],['labels',labels]])$(key).setAttribute('aria-pressed',state);
+ $('solo').textContent=solo?'整机':'单独看';$('solo').disabled=pick<0;
+ $('burst').textContent=val('explode')?'合拢零件':'展开零件';
+ $('hide').textContent=hide?'显示手机':'隐藏手机';
+ $('labels').disabled=solo;$('hide').disabled=solo;
+ for(const key of ['explode','burst'])$(key).disabled=solo;
+}
+function view(k){[az,el]=views[k];zoom=1;queue()}
+function changeZoom(factor){zoom=clamp(zoom*factor,.45,4);queue()}
+function select(i){$('part').value=i;if(i<0)solo=false;if(i>=13)hide=false;queue()}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(+b.dataset.view);
+for(const key of ['model','yaw','tilt','explode'])$(key).oninput=queue;
+$('part').onchange=()=>select(val('part'));
+$('zero').onclick=()=>{$('yaw').value=$('tilt').value=0;queue()};
+$('burst').onclick=()=>{$('explode').value=val('explode')?0:100;zoom=1;queue()};
+$('hide').onclick=()=>{hide=!hide;if(hide&&val('part')>=13)select(-1);queue()};
+$('labels').onclick=()=>{labels=!labels;queue()};
+$('solo').onclick=()=>{solo=!solo;zoom=1;queue()};
+$('angle').onclick=()=>{select(9);solo=true;az=36+val('yaw');el=32;zoom=1;queue()};
+$('reset').onclick=()=>{solo=hide=false;labels=true;select(-1);$('zero').click();$('model').value=$('explode').value=0;view(0)};
+$('fit').onclick=()=>{zoom=1;queue()};$('plus').onclick=()=>changeZoom(1.2);$('minus').onclick=()=>changeZoom(1/1.2);
+canvas.onwheel=ev=>{ev.preventDefault();changeZoom(Math.exp(-ev.deltaY*.0013))};
+canvas.ondblclick=()=>view(0);
+const pointers=new Map();
+let moved=false,downX,downY;
+function distance(){const [a,b]=pointers.values();return Math.hypot(a[0]-b[0],a[1]-b[1])}
+canvas.onpointerdown=ev=>{
+ canvas.setPointerCapture(ev.pointerId);downX=ev.clientX;downY=ev.clientY;
+ moved=pointers.size>0;pointers.set(ev.pointerId,[downX,downY]);
+};
+canvas.onpointermove=ev=>{
+ if(!pointers.has(ev.pointerId))return;
+ const [x,y]=pointers.get(ev.pointerId),u=ev.clientX,v=ev.clientY;
+ const dist=pointers.size===2?distance():0;
+ pointers.set(ev.pointerId,[u,v]);
+ if(dist>0){changeZoom(distance()/dist);return}
+ if(Math.hypot(u-downX,v-downY)>4)moved=true;
+ if(moved){az-=(u-x)*.5;el=clamp(el+(v-y)*.45,-90,90);queue()}
+};
+canvas.onpointerup=ev=>{
+ pointers.delete(ev.pointerId);
+ if(!moved&&!solo&&ids){
+  const rect=canvas.getBoundingClientRect(),px=Math.floor((ev.clientX-rect.left)*ratio),py=Math.floor((ev.clientY-rect.top)*ratio);
+  select(ids[py*W+px]??-1);
+ }
+};
+canvas.onpointercancel=ev=>{moved=true;pointers.delete(ev.pointerId)};
+resize();
+</script></html>
